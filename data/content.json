@@ -752,9 +752,24 @@
       "description": "Primeras pruebas de mobiliario propio y recursos externos en un entorno de revisión."
     },
     {
+      "date": "2026-10-30",
+      "title": "Primera prueba gráfica de interiores",
+      "description": "Una revisión artística independiente amplió el detalle del mobiliario, la iluminación y los materiales del centro comercial. Se documentaron 25 pares de capturas de Unity con encuadres equivalentes; esta prueba no representa una integración completa en la campaña."
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Ampliación de la revisión a ocho espacios",
+      "description": "La prueba gráfica incorporó dos espacios de servicio adicionales y pasó a disponer de 31 pares de capturas. Se revisó la colocación del atrezo y la coherencia de los recorridos; son resultados de una escena de prueba, no ocho espacios definitivos."
+    },
+    {
       "date": "2026-11-03",
       "title": "Producción de mobiliario original",
       "description": "Una primera tanda de modelos originales y materiales procedurales amplió el repertorio de atrezo."
+    },
+    {
+      "date": "2026-11-03",
+      "title": "Primer pase de materiales del bosque",
+      "description": "Se ensayaron variantes de materiales para superficies exteriores en una copia de revisión de Unity. Se documentaron nueve pares de encuadres nocturnos y nueve vistas de inspección con iluminación de revisión. La vegetación, el relieve y la iluminación todavía eran provisionales."
     },
     {
       "date": "2026-11-21",
@@ -839,6 +854,22 @@
       "after": {
         "path": "media/arte/2026-10-24-oficina-despues.png",
         "alt": "Mismo encuadre con silla de oficina detallada, accesorios y objetos sobre el escritorio."
+      }
+    },
+    {
+      "id": "almacenes-atrezo-20261024",
+      "location": "Centro comercial",
+      "date": "2026-10-24",
+      "title": "Atrezo de los almacenes",
+      "description": "La misma cámara muestra las estanterías inicialmente vacías y, después, una primera distribución de cajas y productos de limpieza sobre las baldas. Se mantiene la iluminación de la revisión original; tanto el acabado como la distribución del atrezo son provisionales.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-10-24-almacenes-antes.png",
+        "alt": "Almacén en una etapa temprana, con estanterías vacías e iluminación tenue."
+      },
+      "after": {
+        "path": "media/arte/2026-10-24-almacenes-despues.png",
+        "alt": "Mismo encuadre del almacén, con cajas, garrafas y envases distribuidos sobre las baldas."
       }
     }
   ]
