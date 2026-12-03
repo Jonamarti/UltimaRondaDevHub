@@ -13,6 +13,11 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages_ready: ${{ steps.pages.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,13 +47,34 @@ jobs:
           name: devhub-browser-qa
           path: qa/
           if-no-files-found: warn
+      - name: Check GitHub Pages configuration
+        id: pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2> /tmp/devhub-pages-error); then
+            if grep -q 'HTTP 404' /tmp/devhub-pages-error; then
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              echo "::notice title=GitHub Pages::Enable GitHub Actions under Settings > Pages to start publishing."
+              exit 0
+            fi
+            cat /tmp/devhub-pages-error >&2
+            exit 1
+          fi
+          if [ "$build_type" = workflow ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages::Select GitHub Actions as the publishing source in Settings > Pages."
+          fi
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEVHUB_PAGES_ENABLED == 'true'
+        if: steps.pages.outputs.ready == 'true'
         with:
           path: dist
   deploy:
     needs: validate
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEVHUB_PAGES_ENABLED == 'true'
+    if: needs.validate.outputs.pages_ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
       pages: write
