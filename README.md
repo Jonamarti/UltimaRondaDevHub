@@ -20,11 +20,12 @@ La edición inicial data/content.json está intencionadamente vacía (status: un
 
 ## GitHub Pages
 
-El workflow comprueba el esquema, prepara los archivos estáticos y prueba el portal en escritorio/móvil. Para activar el despliegue una vez fusionada la PR:
+El workflow comprueba el esquema, prepara los archivos estáticos y prueba el portal en escritorio/móvil. En main comprueba mediante la API de GitHub si Pages tiene configurado el origen GitHub Actions. Si todavía no está habilitado, la validación termina correctamente y el despliegue se omite con un aviso. No hace falta ninguna variable adicional ni token de administración.
+
+Para activar el sitio por primera vez (requiere acceso de administración al repositorio):
 
 1. Settings → Pages → Build and deployment → Source: GitHub Actions.
-2. Settings → Secrets and variables → Actions → Variables: crear DEVHUB_PAGES_ENABLED con valor true.
-3. Ejecutar manualmente DevHub validation and Pages en main, o hacer un push aprobado a main.
-4. Comprobar el resultado del job deploy y su URL real.
+2. En Actions, ejecutar DevHub validation and Pages en main, o hacer un push aprobado a main.
+3. Comprobar que el job deploy ha terminado correctamente y abrir su URL.
 
-Sin la variable de activación, la validación sigue funcionando y no se intenta desplegar. La URL prevista es https://jonamarti.github.io/UltimaRondaDevHub/; confirmar en GitHub después de un despliegue correcto.
+A partir de entonces, cada push validado a main desplegará automáticamente la edición pública. La URL prevista es https://jonamarti.github.io/UltimaRondaDevHub/. No considerar activa hasta confirmar el despliegue.
