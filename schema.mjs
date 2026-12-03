@@ -1,0 +1,73 @@
+// Public data boundary: strict field allowlist, no private draft or arbitrary URLs.
+const allowedMetrics={
+  external_models:"Modelos externos documentados",
+  external_materials:"Conjuntos de materiales externos documentados",
+  original_models:"Modelos originales documentados en manifiestos"
+};
+function fail(message){throw new Error(message);}
+function object(value, required, optional=[]){
+  if(!value||typeof value!=="object"||Array.isArray(value))fail("Objeto inválido");
+  for(const key of required)if(!Object.hasOwn(value,key))fail("Campo ausente: "+key);
+  for(const key of Object.keys(value))if(!required.includes(key)&&!optional.includes(key))fail("Campo no permitido: "+key);
+}
+function str(value, max=500){
+  if(typeof value!=="string"||!value.trim()||value.length>max||/[\u0000-\u001f\u007f]/.test(value))fail("Texto inválido");
+}
+function bool(value){if(typeof value!=="boolean")fail("Booleano inválido");}
+function count(value){if(!Number.isSafeInteger(value)||value<0)fail("Recuento inválido");}
+function day(value){
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))fail("Fecha inválida");
+  const parsed=new Date(value+"T00:00:00Z");
+  if(Number.isNaN(+parsed)||parsed.toISOString().slice(0,10)!==value)fail("Fecha inválida");
+  return value;
+}
+function array(value,max){if(!Array.isArray(value)||value.length>max)fail("Lista inválida");}
+function before(value,limit){if(day(value)>limit)fail("Fecha posterior al cierre");}
+export function mediaPath(value){
+  if(typeof value!=="string"||!/^media\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|avif)$/i.test(value))fail("Ruta de imagen no permitida");
+  return value;
+}
+export function validate(data){
+  if(!data||data.schema!==1)fail("Versión de esquema no admitida");
+  if(data.status==="unpublished"){object(data,["schema","status"]);return data;}
+  if(data.status!=="approved")fail("El contenido no está aprobado");
+  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"]);
+  const end=day(data.as_of);
+  array(data.metrics,3);const ids=new Set();
+  for(const m of data.metrics){
+    object(m,["id","label","value","history"]);
+    if(!Object.hasOwn(allowedMetrics,m.id)||ids.has(m.id)||m.label!==allowedMetrics[m.id])fail("Métrica no permitida");
+    ids.add(m.id);count(m.value);array(m.history,4000);
+    if(!m.history.length)fail("Serie vacía");
+    let last="";
+    for(const point of m.history){
+      object(point,["date","value","incomplete"]);before(point.date,end);
+      if(point.date<=last)fail("Fechas repetidas o desordenadas");
+      last=point.date;count(point.value);bool(point.incomplete);
+    }
+    if(last!==end||m.history.at(-1).value!==m.value)fail("Serie no coincide con cierre");
+  }
+  array(data.timeline,500);
+  for(const e of data.timeline){
+    object(e,["date","title","description"]);before(e.date,end);str(e.title,140);str(e.description,1500);
+  }
+  array(data.plans,30);const labels=new Set();
+  for(const p of data.plans){
+    object(p,["label","first_documented","last_revision","version_events","room_rectangle_change_events"],["illustrations"]);
+    str(p.label,100);if(labels.has(p.label))fail("Ubicación repetida");labels.add(p.label);
+    before(p.first_documented,end);before(p.last_revision,end);
+    if(p.last_revision<p.first_documented)fail("Fechas de plano invertidas");
+    count(p.version_events);count(p.room_rectangle_change_events);
+    if(p.room_rectangle_change_events>p.version_events)fail("Revisiones incoherentes");
+    if(Object.hasOwn(p,"illustrations")){
+      array(p.illustrations,24);
+      for(const img of p.illustrations){
+        object(img,["path","alt","caption","date"]);mediaPath(img.path);str(img.alt,250);str(img.caption,350);before(img.date,end);
+      }
+    }
+  }
+  object(data.coverage,["catalog_incomplete","plan_history_incomplete"]);
+  bool(data.coverage.catalog_incomplete);bool(data.coverage.plan_history_incomplete);
+  array(data.notes,12);for(const n of data.notes)str(n,700);
+  return data;
+}

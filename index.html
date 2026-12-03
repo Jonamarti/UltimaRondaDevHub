@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Diario de desarrollo y evolución visual de Última Ronda.">
+  <meta name="theme-color" content="#111717">
+  <title>Última Ronda · Diario de desarrollo</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#inicio" aria-label="Última Ronda, inicio"><span class="mark" aria-hidden="true">UR</span><span>ÚLTIMA RONDA <small>DEVHUB</small></span></a>
+      <nav aria-label="Secciones">
+        <a href="#instalaciones">Instalaciones</a>
+        <a href="#progreso">Progreso</a>
+        <a href="#devlog">Diario</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="shell">
+    <section class="hero" id="inicio">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> DIARIO DE DESARROLLO</p>
+      <h1>Construyendo<br>Última Ronda<span class="accent">.</span></h1>
+      <p class="lede">Un recorrido por la evolución visual del juego: sus espacios, sus objetos y el trabajo que hay detrás de cada escenario.</p>
+      <p id="release-state" class="status" role="status">Cargando el diario…</p>
+      <div class="hero-links"><a class="primary" href="#instalaciones">Explorar instalaciones <span aria-hidden="true">↘</span></a><a href="#devlog">Ver diario <span aria-hidden="true">↓</span></a></div>
+      <div class="blueprint" aria-hidden="true"><div class="cross"></div><span>ESTUDIOS DE ESPACIO<br>Y AMBIENTACIÓN</span></div>
+    </section>
+    <section id="instalaciones" class="section">
+      <div class="section-heading"><span class="section-no">01 / ATLAS</span><h2>Instalaciones</h2><p>Planos seleccionados y comparativas visuales de los espacios en desarrollo.</p></div>
+      <div id="plans" class="plan-grid" aria-live="polite"></div>
+    </section>
+    <section id="progreso" class="section">
+      <div class="section-heading"><span class="section-no">02 / PRODUCCIÓN</span><h2>Progreso artístico</h2><p>El avance documentado de los recursos visuales. Los recuentos se presentan con su alcance y unidad.</p></div>
+      <div id="metrics" class="metric-grid" aria-live="polite"></div>
+      <div id="notes" class="notes"></div>
+    </section>
+    <section id="devlog" class="section">
+      <div class="section-heading"><span class="section-no">03 / CRONOLOGÍA</span><h2>Diario de desarrollo</h2><p>Una selección de hitos visuales, desde los primeros estudios hasta las últimas revisiones.</p></div>
+      <div id="timeline" class="timeline" aria-live="polite"></div>
+    </section>
+    <noscript><p class="status">Activa JavaScript para consultar los datos del diario.</p></noscript>
+  </main>
+  <footer class="shell footer"><span>Última Ronda · DevHub</span><span>Diario visual del desarrollo</span></footer>
+</body>
+</html>
