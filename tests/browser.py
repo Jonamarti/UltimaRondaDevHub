@@ -28,6 +28,12 @@ with sync_playwright() as pw:
         # Verify every published illustration loads and links to the original local image.
         edition=json.loads(Path("dist/data/content.json").read_text(encoding="utf-8"))
         images=[i for p in edition.get("plans",[]) for i in p.get("illustrations",[])]
+        studies=edition.get("art_studies",[])
+        images.extend(i for s in studies for i in [s["before"],s["after"]])
+        assert page.locator("#art-studies .art-study").count()==len(studies)
+        assert page.locator("#art-studies .art-frame").count()==2*len(studies)
+        for card in page.locator("#art-studies .art-study").all():
+            assert card.locator(".art-stage").all_text_contents()==["Antes","Después"]
         assert page.locator(".gallery img").count()==len(images)
         for img in page.locator(".gallery img").all():
             img.scroll_into_view_if_needed()
@@ -35,6 +41,8 @@ with sync_playwright() as pw:
             assert img.evaluate("img => img.naturalWidth > 0 && img.naturalHeight > 0")
             assert img.locator("..").get_attribute("href")==img.get_attribute("src")
         page.screenshot(path=f"qa/{name}-edition.png",full_page=True)
+        if studies:
+            page.locator("#arte").screenshot(path=f"qa/{name}-art-studies.png")
         page.route("**/data/content.json",lambda route:route.fulfill(json=FIXTURE))
         page.reload()
         page.get_by_text("Instalación sintética",exact=True).wait_for()

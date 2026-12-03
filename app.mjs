@@ -10,6 +10,7 @@ function state(message){$("release-state").textContent=message;}
 function showEmpty(error=false){
   state(error?"No se han podido cargar datos validados.":"Portal en preparación · todavía no hay una edición publicada.");
   empty("plans","Los planos y comparativas aparecerán aquí cuando se aprueben para su publicación.");
+  empty("art-studies","Las comparativas artísticas aparecerán aquí cuando se aprueben para su publicación.");
   empty("metrics","Aún no se han publicado estadísticas de producción. No se muestran valores ficticios.");
   empty("timeline","Los primeros hitos del diario aparecerán en una edición revisada.");
   $("notes").replaceChildren();
@@ -55,6 +56,21 @@ function plan(p){
   }else a.append(el("p","muted","Comparativas visuales pendientes de publicación."));
   return a;
 }
+function artStudy(s){
+  const a=el("article","card art-study");
+  const sub=el("p","muted");sub.append(s.location," · ",time(s.date)," · Capturas del editor de Unity");
+  a.append(sub,el("h3","",s.title),el("p","art-description",s.description));
+  const pair=el("div","gallery art-pair");
+  for(const [label,i] of [["Antes",s.before],["Después",s.after]]){
+    const figure=el("figure","art-frame");
+    const cap=el("figcaption","art-stage",label);
+    const img=el("img");img.src="./"+i.path;img.alt=i.alt;img.loading="lazy";img.decoding="async";img.width=1536;img.height=864;
+    const link=el("a","gallery-image");link.href="./"+i.path;link.setAttribute("aria-label","Ampliar "+label.toLowerCase()+": "+i.alt);
+    link.append(img,el("span","image-expand","Ampliar captura ↗"));
+    figure.append(cap,link);pair.append(figure);
+  }
+  a.append(pair);return a;
+}
 function entry(e){
   const a=el("article","entry"),body=el("div");body.append(el("h3","",e.title),el("p","",e.description));a.append(time(e.date),body);return a;
 }
@@ -62,6 +78,7 @@ function show(data){
   if(data.status==="unpublished"){showEmpty();return;}
   state("Edición publicada · "+dateLabel(data.as_of));
   if(data.plans.length)$("plans").replaceChildren(...data.plans.map(plan));else empty("plans","No hay instalaciones publicadas en esta edición.");
+  if(data.art_studies?.length)$("art-studies").replaceChildren(...[...data.art_studies].sort((a,b)=>b.date.localeCompare(a.date)).map(artStudy));else empty("art-studies","No hay comparativas artísticas publicadas en esta edición.");
   if(data.metrics.length)$("metrics").replaceChildren(...data.metrics.map(metric));else empty("metrics","No hay estadísticas publicadas en esta edición.");
   if(data.timeline.length)$("timeline").replaceChildren(...[...data.timeline].sort((a,b)=>b.date.localeCompare(a.date)).map(entry));else empty("timeline","No hay hitos publicados en esta edición.");
   $("notes").replaceChildren(...data.notes.map(n=>el("p","",n)));

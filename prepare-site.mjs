@@ -1,12 +1,12 @@
 // Produce only the allowlisted static website files and explicitly referenced images.
 import {readFile,mkdir,copyFile,lstat,realpath} from "node:fs/promises";
 import {resolve,dirname,join,relative,isAbsolute} from "node:path";
-import {validate} from "./schema.mjs";
+import {validate,publicMediaPaths} from "./schema.mjs";
 const root=process.cwd();
 const out=resolve(root,"dist");
 const data=validate(JSON.parse(await readFile(join(root,"data/content.json"),"utf8")));
 const files=new Set(["index.html","styles.css","app.mjs","schema.mjs","data/content.json"]);
-if(data.status==="approved")for(const p of data.plans)for(const img of p.illustrations??[])files.add(img.path);
+for(const path of publicMediaPaths(data))files.add(path);
 await mkdir(out,{recursive:false}); // refuse to reuse a directory with stale/private files
 for(const path of files){
   const source=join(root,path);

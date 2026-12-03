@@ -807,5 +807,39 @@
     "Recuentos de identidades documentadas, no de objetos en escena ni modelos definitivos.",
     "La cobertura excluye recursos locales sin registro; los valores pueden cambiar al conciliar nuevas evidencias.",
     "Las revisiones de plano siguen la fuente de diseño versionada, sin sumar su copia en Unity; no representan edificios terminados."
+  ],
+  "art_studies": [
+    {
+      "id": "vestuario-materiales-20261024",
+      "location": "Centro comercial",
+      "date": "2026-10-24",
+      "title": "Materiales del vestuario",
+      "description": "Primer estudio de cerámica de suelo y pared y acabado de madera. La cámara se mantiene entre ambas capturas; el mobiliario y la iluminación aún son provisionales.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-10-24-vestuario-antes.png",
+        "alt": "Vestuario en revisión inicial, con suelo oscuro, paredes de bloque y banco básico."
+      },
+      "after": {
+        "path": "media/arte/2026-10-24-vestuario-despues.png",
+        "alt": "Mismo encuadre con baldosas cerámicas en suelo y paredes y textura de madera en el banco."
+      }
+    },
+    {
+      "id": "oficina-atrezo-20261024",
+      "location": "Centro comercial",
+      "date": "2026-10-24",
+      "title": "Mobiliario y atrezo de oficina",
+      "description": "Primera integración de objetos de referencia con acabados preparados: una silla de oficina más detallada, teclado, ratón, bandejas, taza y lámpara. Es una revisión de ambientación, no una sala terminada.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-10-24-oficina-antes.png",
+        "alt": "Oficina con mesa, ordenador CRT y silla de geometría simplificada."
+      },
+      "after": {
+        "path": "media/arte/2026-10-24-oficina-despues.png",
+        "alt": "Mismo encuadre con silla de oficina detallada, accesorios y objetos sobre el escritorio."
+      }
+    }
   ]
 }
