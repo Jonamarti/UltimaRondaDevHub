@@ -1,4 +1,780 @@
 {
   "schema": 1,
-  "status": "unpublished"
+  "status": "approved",
+  "as_of": "2026-12-03",
+  "metrics": [
+    {
+      "id": "external_models",
+      "label": "Modelos externos documentados",
+      "value": 78,
+      "history": [
+        {
+          "date": "2026-10-18",
+          "value": 17,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-19",
+          "value": 24,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-20",
+          "value": 24,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-21",
+          "value": 24,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-22",
+          "value": 24,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-23",
+          "value": 24,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-24",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-25",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-26",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-27",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-28",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-29",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-30",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-31",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-01",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-02",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-03",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-04",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-05",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-06",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-07",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-08",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-09",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-10",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-11",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-12",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-13",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-14",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-15",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-16",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-17",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-18",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-19",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-20",
+          "value": 56,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-21",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-22",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-23",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-24",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-25",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-26",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-27",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-28",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-29",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-30",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-01",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-02",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 78,
+          "incomplete": false
+        }
+      ]
+    },
+    {
+      "id": "external_materials",
+      "label": "Conjuntos de materiales externos documentados",
+      "value": 38,
+      "history": [
+        {
+          "date": "2026-10-18",
+          "value": 9,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-19",
+          "value": 11,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-20",
+          "value": 11,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-21",
+          "value": 11,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-22",
+          "value": 20,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-23",
+          "value": 20,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-24",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-25",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-26",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-27",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-28",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-29",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-30",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-31",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-01",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-02",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-03",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-04",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-05",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-06",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-07",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-08",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-09",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-10",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-11",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-12",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-13",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-14",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-15",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-16",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-17",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-18",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-19",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-20",
+          "value": 28,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-21",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-22",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-23",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-24",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-25",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-26",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-27",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-28",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-29",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-30",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-01",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-02",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 38,
+          "incomplete": false
+        }
+      ]
+    },
+    {
+      "id": "original_models",
+      "label": "Modelos originales documentados en manifiestos",
+      "value": 12,
+      "history": [
+        {
+          "date": "2026-10-18",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-19",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-20",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-21",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-22",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-23",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-24",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-25",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-26",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-27",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-28",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-29",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-30",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-10-31",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-01",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-02",
+          "value": 0,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-03",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-04",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-05",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-06",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-07",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-08",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-09",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-10",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-11",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-12",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-13",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-14",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-15",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-16",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-17",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-18",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-19",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-20",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-21",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-22",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-23",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-24",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-25",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-26",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-27",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-28",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-29",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-11-30",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-01",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-02",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-03",
+          "value": 12,
+          "incomplete": false
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-10-18",
+      "title": "Primeros recursos de ambientación",
+      "description": "El primer prototipo incorporó modelos y materiales externos con licencia CC0 documentada."
+    },
+    {
+      "date": "2026-10-20",
+      "title": "Primeras piezas de arte gráfico",
+      "description": "Nuevas ilustraciones, carteles, portadas e iconos para dar identidad visual al proyecto."
+    },
+    {
+      "date": "2026-10-24",
+      "title": "Materiales del centro comercial",
+      "description": "Una nueva tanda de materiales PBR mejoró el acabado de los espacios interiores."
+    },
+    {
+      "date": "2026-10-29",
+      "title": "Pruebas de mobiliario de época",
+      "description": "Primeras pruebas de mobiliario propio y recursos externos en un entorno de revisión."
+    },
+    {
+      "date": "2026-11-03",
+      "title": "Producción de mobiliario original",
+      "description": "Una primera tanda de modelos originales y materiales procedurales amplió el repertorio de atrezo."
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Estudio visual de exteriores",
+      "description": "Una nueva revisión de edificios, calles y vegetación en una escena de prueba."
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Evolución del bosque",
+      "description": "Se ensayaron mejoras de relieve, vegetación y ambientación exterior."
+    }
+  ],
+  "plans": [],
+  "coverage": {
+    "catalog_incomplete": false,
+    "plan_history_incomplete": false
+  },
+  "notes": [
+    "Recuentos de identidades documentadas, no de objetos en escena ni modelos definitivos.",
+    "La cobertura excluye recursos locales sin registro; los valores pueden cambiar al conciliar nuevas evidencias.",
+    "Las revisiones de plano siguen la fuente de diseño versionada, sin sumar su copia en Unity; no representan edificios terminados."
+  ]
 }
