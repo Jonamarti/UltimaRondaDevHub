@@ -25,6 +25,15 @@ with sync_playwright() as pw:
         # Live checked-in edition may be empty or approved, but never invalid.
         assert "No se han podido" not in page.locator("#release-state").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        # Verify every published illustration loads and links to the original local image.
+        edition=json.loads(Path("dist/data/content.json").read_text(encoding="utf-8"))
+        images=[i for p in edition.get("plans",[]) for i in p.get("illustrations",[])]
+        assert page.locator(".gallery img").count()==len(images)
+        for img in page.locator(".gallery img").all():
+            img.scroll_into_view_if_needed()
+            img.evaluate("img => img.decode()")
+            assert img.evaluate("img => img.naturalWidth > 0 && img.naturalHeight > 0")
+            assert img.locator("..").get_attribute("href")==img.get_attribute("src")
         page.screenshot(path=f"qa/{name}-edition.png",full_page=True)
         page.route("**/data/content.json",lambda route:route.fulfill(json=FIXTURE))
         page.reload()
