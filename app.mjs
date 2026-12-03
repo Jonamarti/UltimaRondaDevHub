@@ -48,7 +48,8 @@ function plan(p){
     const gallery=el("div","gallery");
     for(const i of [...p.illustrations].sort((a,b)=>a.date.localeCompare(b.date))){
       const f=el("figure"),img=el("img");img.src="./"+i.path;img.alt=i.alt;img.loading="lazy";img.decoding="async";
-      const cap=el("figcaption");cap.append(time(i.date)," · "+i.caption);f.append(img,cap);gallery.append(f);
+      const link=el("a","gallery-image");link.href="./"+i.path;link.setAttribute("aria-label","Ampliar: "+i.alt);link.append(img,el("span","image-expand","Ampliar comparativa ↗"));
+      const cap=el("figcaption");cap.append(time(i.date)," · "+i.caption);f.append(link,cap);gallery.append(f);
     }
     a.append(gallery);
   }else a.append(el("p","muted","Comparativas visuales pendientes de publicación."));

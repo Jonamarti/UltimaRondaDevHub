@@ -773,14 +773,30 @@
       "first_documented": "2026-10-18",
       "last_revision": "2026-10-29",
       "version_events": 11,
-      "room_rectangle_change_events": 3
+      "room_rectangle_change_events": 3,
+      "illustrations": [
+        {
+          "path": "media/centro-comercial-planta-baja.png",
+          "alt": "Comparativa esquemática de la planta baja del centro comercial: primera versión a la izquierda, última revisión a la derecha.",
+          "caption": "Planta baja. Izquierda: 18/10/2026; derecha: 29/10/2026. Gris: geometría coincidente; ocre: anterior sin coincidencia exacta; verde: posterior sin coincidencia exacta. Esquema de diseño.",
+          "date": "2026-10-29"
+        }
+      ]
     },
     {
       "label": "Dojo",
       "first_documented": "2026-10-20",
       "last_revision": "2026-10-29",
       "version_events": 4,
-      "room_rectangle_change_events": 1
+      "room_rectangle_change_events": 1,
+      "illustrations": [
+        {
+          "path": "media/dojo-planta-1.png",
+          "alt": "Comparativa esquemática de la primera planta del dojo: primera versión a la izquierda, última revisión a la derecha.",
+          "caption": "Primera planta. Izquierda: 20/10/2026; derecha: 29/10/2026. En verde, los espacios sin coincidencia exacta en la versión anterior. Esquema de diseño.",
+          "date": "2026-10-29"
+        }
+      ]
     }
   ],
   "coverage": {
