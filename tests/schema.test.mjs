@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile,stat} from "node:fs/promises";
 import {test} from "node:test";
-import {validate} from "../schema.mjs";
+import {validate,publicMediaPaths} from "../schema.mjs";
 
 const fixture=()=>({
   schema:1,status:"approved",as_of:"2000-01-02",
@@ -13,8 +13,8 @@ const fixture=()=>({
 });
 test("public edition is empty or approved and every image exists",async()=>{
   const data=validate(JSON.parse(await readFile(new URL("../data/content.json",import.meta.url),"utf8")));
-  if(data.status==="approved")for(const p of data.plans)for(const i of p.illustrations??[]){
-    const file=await stat(new URL("../"+i.path,import.meta.url));
+  for(const path of publicMediaPaths(data)){
+    const file=await stat(new URL("../"+path,import.meta.url));
     assert.ok(file.isFile());
   }
 });
@@ -36,4 +36,14 @@ test("invalid metrics, dates and private fields",()=>{
     d=>d.metrics[0].source="PRIVATE",d=>d.timeline[0].date="2000-01-03",
     d=>d.plans[0].room_rectangle_change_events=3,d=>d.metrics.push(d.metrics[0])
   ]){const d=fixture();mutate(d);assert.throws(()=>validate(d));}
+});
+
+const study=()=>({id:"test-art",location:"Ubicación de prueba",date:"2000-01-02",title:"Estudio sintético",description:"Ejemplo de prueba, no pertenece al juego.",source_type:"unity_editor",before:{path:"media/test-before.png",alt:"Antes"},after:{path:"media/test-after.png",alt:"Después"}});
+test("approved art studies include only their two local media paths",()=>{
+  const d=fixture();d.art_studies=[study()];validate(d);assert.deepEqual(publicMediaPaths(d),["media/test-before.png","media/test-after.png"]);
+  assert.deepEqual(publicMediaPaths(validate({schema:1,status:"unpublished"})),[]);
+});
+test("art studies reject hidden fields, invalid sources, paths and dates",()=>{
+  for(const mutate of [s=>s.private_path="private",s=>s.source_type="concept",s=>s.location="Unpublished",s=>s.before.path="https://example.invalid/a.png",s=>s.after.path=s.before.path,s=>s.date="2000-01-03",s=>s.after.source="private"]){const d=fixture(),s=study();mutate(s);d.art_studies=[s];assert.throws(()=>validate(d));}
+  const d=fixture();d.art_studies=[study(),study()];assert.throws(()=>validate(d));
 });

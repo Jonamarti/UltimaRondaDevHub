@@ -31,7 +31,7 @@ export function validate(data){
   if(!data||data.schema!==1)fail("Versión de esquema no admitida");
   if(data.status==="unpublished"){object(data,["schema","status"]);return data;}
   if(data.status!=="approved")fail("El contenido no está aprobado");
-  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"]);
+  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies"]);
   const end=day(data.as_of);
   array(data.metrics,3);const ids=new Set();
   for(const m of data.metrics){
@@ -66,8 +66,29 @@ export function validate(data){
       }
     }
   }
+  if(Object.hasOwn(data,"art_studies")){
+    array(data.art_studies,50);const studyIds=new Set();
+    for(const study of data.art_studies){
+      object(study,["id","location","date","title","description","source_type","before","after"]);
+      if(typeof study.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(study.id)||studyIds.has(study.id))fail("Identificador de estudio inválido o repetido");
+      studyIds.add(study.id);
+      if(!labels.has(study.location))fail("Ubicación de estudio no publicada");
+      before(study.date,end);str(study.title,140);str(study.description,1000);
+      if(study.source_type!=="unity_editor")fail("Tipo de fuente visual no permitido");
+      for(const img of [study.before,study.after]){
+        object(img,["path","alt"]);mediaPath(img.path);str(img.alt,250);
+      }
+      if(study.before.path===study.after.path)fail("Comparativa con imágenes idénticas");
+    }
+  }
   object(data.coverage,["catalog_incomplete","plan_history_incomplete"]);
   bool(data.coverage.catalog_incomplete);bool(data.coverage.plan_history_incomplete);
   array(data.notes,12);for(const n of data.notes)str(n,700);
   return data;
+}
+
+// Call only with validated data; shared by the staging allowlist and tests.
+export function publicMediaPaths(data){
+  if(data.status!=="approved")return [];
+  return [...new Set([...data.plans.flatMap(p=>(p.illustrations??[]).map(i=>i.path)),...(data.art_studies??[]).flatMap(s=>[s.before.path,s.after.path])])];
 }
