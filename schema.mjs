@@ -4,6 +4,11 @@ const allowedMetrics={
   external_materials:"Conjuntos de materiales externos documentados",
   original_models:"Modelos originales documentados en manifiestos"
 };
+export const ART_SOURCE_LABELS=Object.freeze({
+  unity_editor:"Capturas del editor de Unity",
+  unity_review_build:"Capturas de una versión independiente de revisión artística",
+  unity_campaign_build:"Capturas de una versión de campaña"
+});
 function fail(message){throw new Error(message);}
 function object(value, required, optional=[]){
   if(!value||typeof value!=="object"||Array.isArray(value))fail("Objeto inválido");
@@ -74,7 +79,7 @@ export function validate(data){
       studyIds.add(study.id);
       if(!labels.has(study.location))fail("Ubicación de estudio no publicada");
       before(study.date,end);str(study.title,140);str(study.description,1000);
-      if(study.source_type!=="unity_editor")fail("Tipo de fuente visual no permitido");
+      if(typeof study.source_type!=="string"||!Object.hasOwn(ART_SOURCE_LABELS,study.source_type))fail("Tipo de fuente visual no permitido");
       for(const img of [study.before,study.after]){
         object(img,["path","alt"]);mediaPath(img.path);str(img.alt,250);
       }
