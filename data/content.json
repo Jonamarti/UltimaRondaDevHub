@@ -767,7 +767,22 @@
       "description": "Se ensayaron mejoras de relieve, vegetación y ambientación exterior."
     }
   ],
-  "plans": [],
+  "plans": [
+    {
+      "label": "Centro comercial",
+      "first_documented": "2026-10-18",
+      "last_revision": "2026-10-29",
+      "version_events": 11,
+      "room_rectangle_change_events": 3
+    },
+    {
+      "label": "Dojo",
+      "first_documented": "2026-10-20",
+      "last_revision": "2026-10-29",
+      "version_events": 4,
+      "room_rectangle_change_events": 1
+    }
+  ],
   "coverage": {
     "catalog_incomplete": false,
     "plan_history_incomplete": false
