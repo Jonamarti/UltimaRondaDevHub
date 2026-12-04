@@ -1,4 +1,5 @@
 import {validate,ART_SOURCE_LABELS} from "./schema.mjs";
+import {renderActivity} from "./activity.mjs";
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("es-ES");
 const dateFmt=new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
@@ -11,6 +12,7 @@ function showEmpty(error=false){
   state(error?"No se han podido cargar datos validados.":"Portal en preparación · todavía no hay una edición publicada.");
   empty("plans","Los planos y comparativas aparecerán aquí cuando se aprueben para su publicación.");
   empty("art-studies","Las comparativas artísticas aparecerán aquí cuando se aprueben para su publicación.");
+  empty("activity-view","La actividad histórica aparecerá cuando se apruebe una edición con datos auditados.");
   empty("metrics","Aún no se han publicado estadísticas de producción. No se muestran valores ficticios.");
   empty("timeline","Los primeros hitos del diario aparecerán en una edición revisada.");
   $("notes").replaceChildren();
@@ -77,6 +79,7 @@ function entry(e){
 function show(data){
   if(data.status==="unpublished"){showEmpty();return;}
   state("Edición publicada · "+dateLabel(data.as_of));
+  if(data.activity)renderActivity($("activity-view"),data.activity);else empty("activity-view","La actividad histórica aparecerá cuando se apruebe una edición con datos auditados.");
   if(data.plans.length)$("plans").replaceChildren(...data.plans.map(plan));else empty("plans","No hay instalaciones publicadas en esta edición.");
   if(data.art_studies?.length)$("art-studies").replaceChildren(...[...data.art_studies].sort((a,b)=>b.date.localeCompare(a.date)).map(artStudy));else empty("art-studies","No hay comparativas artísticas publicadas en esta edición.");
   if(data.metrics.length)$("metrics").replaceChildren(...data.metrics.map(metric));else empty("metrics","No hay estadísticas publicadas en esta edición.");

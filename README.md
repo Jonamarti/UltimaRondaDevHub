@@ -33,3 +33,9 @@ A partir de entonces, cada push validado a main desplegará automáticamente la 
 Las comparativas de arte (`art_studies`) son pares de capturas reales de Unity, con fecha, ubicación ya publicada, descripción y textos alternativos. No son imágenes conceptuales ni representan necesariamente el estado actual. No copiar catálogos privados o capturas sin revisar. `publicMediaPaths` reúne únicamente los recursos locales referenciados por una edición aprobada.
 
 La procedencia `source_type` se limita a `unity_editor`, `unity_review_build` y `unity_campaign_build`. El portal distingue explícitamente editor, versión independiente de revisión artística y versión de campaña. Ninguna de las tres acredita por sí sola el estado definitivo, la integración de otros cambios ni el rendimiento de juego. La aprobación de cada par sigue siendo independiente de su procedencia.
+
+## Calendario y radar de actividad
+
+Una edición aprobada puede incluir `activity` con el método fijo `game_first_parent_commits`, zona `Europe/Madrid`, clasificación `path_rules_v1` o `path_rules_v2` y días consecutivos entre `from` y `through` (no posterior a `as_of`). Cada día contiene el total, ocho recuentos no exclusivos, recuentos de cobertura y los indicios de intención. El radar utiliza una escala común de 0 a 100 % del total del periodo, nunca porcentaje de finalización. Los días sin actividad se distinguen de los no auditados. Solo se admite el agregado aprobado; no copiar el envoltorio privado, rutas, hashes, commits ni mensajes. La sección queda vacía si no existe actividad aprobada. Las pruebas utilizan exclusivamente ejemplos sintéticos.
+
+La v2 distingue los commits exclusivamente de coordinación (subconjunto de los que no tienen área asignada). No los incorpora al eje técnico. El recuento de rutas desconocidas excluye las rutas de coordinación conocidas. El radar conserva el denominador de todos los commits. No comparar cifras de v1 y v2 como si fuesen cambios de producción.

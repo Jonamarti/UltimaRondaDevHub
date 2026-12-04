@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile,stat} from "node:fs/promises";
 import {test} from "node:test";
-import {validate,publicMediaPaths,ART_SOURCE_LABELS} from "../schema.mjs";
+import {validate,publicMediaPaths,ART_SOURCE_LABELS,ACTIVITY_AREAS} from "../schema.mjs";
 
 const fixture=()=>({
   schema:1,status:"approved",as_of:"2000-01-02",
@@ -58,4 +58,32 @@ test("art provenance is limited to three real Unity capture contexts",()=>{
   for(const type of ["concept","generated","constructor","__proto__","",null,["unity_editor"],{}]){
     const d=fixture();d.art_studies=[{...study(),source_type:type}];assert.throws(()=>validate(d));
   }
+});
+
+const activityDay=(date,commits=0)=>({date,commits,
+  areas:Object.fromEntries(Object.keys(ACTIVITY_AREAS).map(k=>[k,k==="models"?commits:0])),
+  unclassified_commits:0,commits_with_unclassified_paths:0,
+  intents:Object.fromEntries(["feature_hint","fix_hint","performance_hint","test_hint","documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified"].map(k=>[k,k==="unspecified"?commits:0]))});
+const activityFixture=()=>({scope:"game_first_parent_commits",timezone:"Europe/Madrid",classification:"path_rules_v1",from:"2000-01-01",through:"2000-01-02",days:[activityDay("2000-01-01",2),activityDay("2000-01-02")]});
+test("approved continuous activity and overlapping areas accepted",()=>{
+  const d=fixture();d.activity=activityFixture();d.activity.days[0].areas.audio=2;assert.equal(validate(d).activity.days.length,2);
+});
+test("activity rejects gaps, raw evidence, invalid counts and unknown methods",()=>{
+  for(const mutate of [
+    a=>a.days.pop(),a=>a.days[1].date=a.days[0].date,a=>a.days[0].commit="private",
+    a=>a.days[0].areas.private=1,a=>a.days[0].areas.models=3,a=>a.days[0].intents.unspecified=1,
+    a=>a.days[0].unclassified_commits=1,a=>a.status="draft_review_required",
+    a=>a.classification="arbitrary",a=>a.through="2000-01-03",a=>a.days[0].commits=-1
+  ]){const d=fixture();d.activity=activityFixture();mutate(d.activity);assert.throws(()=>validate(d));}
+});
+
+test("v2 separates coordination and preserves backwards compatibility",()=>{
+  const d=fixture();d.activity=activityFixture();d.activity.classification="path_rules_v2";
+  for(const day of d.activity.days)day.coordination_only_commits=0;
+  d.activity.days[0].areas.models=0;d.activity.days[0].unclassified_commits=2;d.activity.days[0].coordination_only_commits=2;
+  assert.equal(validate(d).activity.days[0].coordination_only_commits,2);
+  d.activity.days[0].coordination_only_commits=3;assert.throws(()=>validate(d));
+  d.activity.days[0].coordination_only_commits=2;d.activity.days[0].commits_with_unclassified_paths=1;assert.throws(()=>validate(d));
+  d.activity.days[0].commits_with_unclassified_paths=0;delete d.activity.days[1].coordination_only_commits;assert.throws(()=>validate(d));
+  d.activity.classification="path_rules_v1";assert.throws(()=>validate(d));
 });
