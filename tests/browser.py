@@ -13,6 +13,23 @@ FIXTURE={
               "version_events":2,"room_rectangle_change_events":1}],
     "coverage":{"catalog_incomplete":False,"plan_history_incomplete":False},"notes":["Solo prueba sintética."]
 }
+# Synthetic visual metadata, never published; no real media files added.
+SOURCE_LABELS={
+    "unity_editor":"Capturas del editor de Unity",
+    "unity_review_build":"Capturas de una versión independiente de revisión artística",
+    "unity_campaign_build":"Capturas de una versión de campaña",
+}
+FIXTURE["art_studies"]=[
+    {"id":source.replace("_","-"),"location":"Instalación sintética","date":"2000-01-02",
+     "title":f"Estudio sintético {i}","description":"No es material de producción.",
+     "source_type":source,
+     "before":{"path":"media/synthetic-before.png","alt":"Antes sintético"},
+     "after":{"path":"media/synthetic-after.png","alt":"Después sintético"}}
+    for i,source in enumerate(SOURCE_LABELS)
+]
+# One pixel PNG served by Playwright; fixtures cannot leak into dist.
+import base64
+PIXEL=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=")
 Path("qa").mkdir(exist_ok=True)
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
@@ -43,11 +60,15 @@ with sync_playwright() as pw:
         page.screenshot(path=f"qa/{name}-edition.png",full_page=True)
         if studies:
             page.locator("#arte").screenshot(path=f"qa/{name}-art-studies.png")
+        page.route("**/media/synthetic-*.png",lambda route:route.fulfill(body=PIXEL,content_type="image/png"))
         page.route("**/data/content.json",lambda route:route.fulfill(json=FIXTURE))
         page.reload()
         page.get_by_text("Instalación sintética",exact=True).wait_for()
         assert page.get_by_text("Entrada sintética",exact=True).count()==1
         assert page.locator(".metric-value").inner_text()=="2"
+        assert page.locator("#art-studies .art-study").count()==3
+        for i,label in enumerate(SOURCE_LABELS.values()):
+            assert label in page.locator("#art-studies .art-study").nth(i).locator(".muted").inner_text()
         page.get_by_text("Consultar serie diaria",exact=True).click()
         assert page.locator(".history-table tbody tr").count()==2
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")

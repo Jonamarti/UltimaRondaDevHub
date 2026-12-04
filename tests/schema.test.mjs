@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile,stat} from "node:fs/promises";
 import {test} from "node:test";
-import {validate,publicMediaPaths} from "../schema.mjs";
+import {validate,publicMediaPaths,ART_SOURCE_LABELS} from "../schema.mjs";
 
 const fixture=()=>({
   schema:1,status:"approved",as_of:"2000-01-02",
@@ -46,4 +46,16 @@ test("approved art studies include only their two local media paths",()=>{
 test("art studies reject hidden fields, invalid sources, paths and dates",()=>{
   for(const mutate of [s=>s.private_path="private",s=>s.source_type="concept",s=>s.location="Unpublished",s=>s.before.path="https://example.invalid/a.png",s=>s.after.path=s.before.path,s=>s.date="2000-01-03",s=>s.after.source="private"]){const d=fixture(),s=study();mutate(s);d.art_studies=[s];assert.throws(()=>validate(d));}
   const d=fixture();d.art_studies=[study(),study()];assert.throws(()=>validate(d));
+});
+
+test("art provenance is limited to three real Unity capture contexts",()=>{
+  assert.deepEqual(Object.keys(ART_SOURCE_LABELS),["unity_editor","unity_review_build","unity_campaign_build"]);
+  assert.ok(Object.isFrozen(ART_SOURCE_LABELS));
+  for(const type of Object.keys(ART_SOURCE_LABELS)){
+    const d=fixture();d.art_studies=[{...study(),source_type:type}];
+    assert.equal(validate(d).art_studies[0].source_type,type);
+  }
+  for(const type of ["concept","generated","constructor","__proto__","",null,["unity_editor"],{}]){
+    const d=fixture();d.art_studies=[{...study(),source_type:type}];assert.throws(()=>validate(d));
+  }
 });

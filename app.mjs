@@ -1,4 +1,4 @@
-import {validate} from "./schema.mjs";
+import {validate,ART_SOURCE_LABELS} from "./schema.mjs";
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("es-ES");
 const dateFmt=new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
@@ -58,7 +58,7 @@ function plan(p){
 }
 function artStudy(s){
   const a=el("article","card art-study");
-  const sub=el("p","muted");sub.append(s.location," · ",time(s.date)," · Capturas del editor de Unity");
+  const sub=el("p","muted");sub.append(s.location," · ",time(s.date)," · "+ART_SOURCE_LABELS[s.source_type]);
   a.append(sub,el("h3","",s.title),el("p","art-description",s.description));
   const pair=el("div","gallery art-pair");
   for(const [label,i] of [["Antes",s.before],["Después",s.after]]){

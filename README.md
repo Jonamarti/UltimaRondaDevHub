@@ -14,7 +14,7 @@ Abrir http://localhost:8080. Para repetir la preparación, borrar únicamente la
 
 ## Contenido y revisión
 
-La edición inicial data/content.json está intencionadamente vacía (status: unpublished). El portal no muestra números inventados. Una edición aprobada debe cumplir schema.mjs: únicamente métricas agregadas y sus series diarias, textos editoriales, resúmenes de ubicaciones, comparativas de arte histórico del editor de Unity y, opcionalmente, ilustraciones revisadas bajo media/ (PNG/JPEG/WebP/AVIF). No se aceptan borradores, URLs remotas ni campos adicionales. Los textos y las imágenes siguen necesitando revisión humana; validar el esquema no garantiza ausencia de spoilers ni derechos de publicación.
+La edición inicial data/content.json está intencionadamente vacía (status: unpublished). El portal no muestra números inventados. Una edición aprobada debe cumplir schema.mjs: únicamente métricas agregadas y sus series diarias, textos editoriales, resúmenes de ubicaciones, comparativas históricas de capturas reales de Unity y, opcionalmente, ilustraciones revisadas bajo media/ (PNG/JPEG/WebP/AVIF). No se aceptan borradores, URLs remotas ni campos adicionales. Los textos y las imágenes siguen necesitando revisión humana; validar el esquema no garantiza ausencia de spoilers ni derechos de publicación.
 
 **No comitear nunca material privado a este repositorio público, ni siquiera en una rama o PR.** Revisar la propuesta en un entorno privado antes de transferir solo los archivos autorizados. No copiar informes brutos, datos de escenas, hashes, rutas privadas, archivos de juego ni planos con detalles no autorizados. No cambiar una propuesta a approved sin esa revisión. La carpeta dist contiene exclusivamente el sitio y los archivos visuales referenciados; no es una herramienta para redactar datos ya publicados.
 
@@ -31,3 +31,5 @@ Para activar el sitio por primera vez (requiere acceso de administración al rep
 A partir de entonces, cada push validado a main desplegará automáticamente la edición pública. La URL prevista es https://jonamarti.github.io/UltimaRondaDevHub/. No considerar activa hasta confirmar el despliegue.
 
 Las comparativas de arte (`art_studies`) son pares de capturas reales de Unity, con fecha, ubicación ya publicada, descripción y textos alternativos. No son imágenes conceptuales ni representan necesariamente el estado actual. No copiar catálogos privados o capturas sin revisar. `publicMediaPaths` reúne únicamente los recursos locales referenciados por una edición aprobada.
+
+La procedencia `source_type` se limita a `unity_editor`, `unity_review_build` y `unity_campaign_build`. El portal distingue explícitamente editor, versión independiente de revisión artística y versión de campaña. Ninguna de las tres acredita por sí sola el estado definitivo, la integración de otros cambios ni el rendimiento de juego. La aprobación de cada par sigue siendo independiente de su procedencia.
