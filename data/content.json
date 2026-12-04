@@ -785,10 +785,47 @@
       ]
     },
     {
+      "date": "2026-11-22",
+      "id": "primera-revision-aparcamiento-20261122",
+      "title": "Primera revisión artística del aparcamiento",
+      "description": "Las seis comparativas de esta jornada documentan mejoras en la rampa, la garita, las plazas y el acceso peatonal: materiales, iluminación, señalización y sustitución de atrezo provisional por modelos más detallados. Es una primera pasada de arte.",
+      "areas": [
+        "models",
+        "environments"
+      ]
+    },
+    {
       "date": "2026-11-24",
       "title": "Evolución del bosque",
       "description": "Se ensayaron mejoras de relieve, vegetación y ambientación exterior.",
       "id": "evolucion-bosque-20261124",
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "id": "revision-atrezo-galeria-20261201",
+      "title": "Revisión del atrezo del centro comercial",
+      "description": "Se corrigieron piezas sobrantes del conjunto de bancos y la colocación de las etiquetas en las baldas de electrónica. Son ajustes de ambientación documentados en las dos comparativas de la galería.",
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "id": "revision-atrezo-dojo-20261201",
+      "title": "Ajustes de ambientación del dojo",
+      "description": "Las comparativas muestran la recolocación de una chaqueta junto a las perchas del vestuario y la incorporación de sujeciones visibles a las luminarias sobre el tatami, con una revisión del reparto de luz.",
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "id": "ensayo-iluminacion-interiores-20261202",
+      "title": "Ensayo de iluminación global en interiores",
+      "description": "Cuatro comparativas documentan una propuesta de luz horneada: corrección de uniones entre muros y falsos techos y comprobación del reparto de luz en la galería y el pasillo de servicio. La propuesta continúa en revisión y no está integrada en el juego.",
       "areas": [
         "environments"
       ]
