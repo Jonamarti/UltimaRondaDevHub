@@ -1,4 +1,5 @@
 import {ACTIVITY_AREAS} from "./schema.mjs";
+import {filterEvidence,renderEvidenceList} from "./evidence.mjs";
 const KEYS=Object.keys(ACTIVITY_AREAS);
 const NS="http://www.w3.org/2000/svg";
 const fmt=new Intl.NumberFormat("es-ES");
@@ -61,7 +62,7 @@ function option(value,label){const n=el("option","",label);n.value=value;return 
 function statistic(value,label){
   const node=el("div");node.append(el("strong","",fmt.format(value)),el("span","muted",label));return node;
 }
-export function renderActivity(root,data){
+export function renderActivity(root,data,evidence=[]){
   const days=data.days;
   const byDay=new Map(days.map(d=>[d.date,d]));
   const months=[...new Set(days.map(d=>d.date.slice(0,7)))];
@@ -80,7 +81,7 @@ export function renderActivity(root,data){
   const layout=el("div","activity-layout"),left=el("article","card"),right=el("article","card");
   const calTitle=el("h3","","Calendario"),cal=el("div","activity-calendar");
   cal.setAttribute("aria-label","Días del mes seleccionado");
-  left.append(calTitle,el("p","muted","Los números indican commits del área seleccionada, o el total. Un guion indica un día fuera del periodo auditado."),cal);
+  left.append(calTitle,el("p","muted","Los números indican commits del área seleccionada, o el total. Un guion indica un día fuera del periodo auditado. El punto dorado señala evidencias públicas etiquetadas para ese día y área."),cal);
   const detail=el("div");detail.id="activity-detail";detail.setAttribute("aria-live","polite");right.append(detail);
   layout.append(left,right);
   const caveat=el("p","muted activity-disclaimer","Clasificación automática por rutas, no exclusiva. La suma de áreas puede superar el total. Un cero no demuestra ausencia de trabajo local o en otros repositorios. No equivale al porcentaje terminado.");
@@ -154,6 +155,7 @@ export function renderActivity(root,data){
       const referenceCoverage=data.classification==="path_rules_v2"?fmt.format(reference.coordination)+" solo coordinación · "+fmt.format(reference.unclassified-reference.coordination)+" otros sin área asignada":fmt.format(reference.unclassified)+" sin área asignada";
       elements.push(comparisonTable(summary,reference),el("p","muted","Cobertura B: "+referenceCoverage+" · "+fmt.format(reference.partial)+" con rutas sin clasificar."));
     }
+    elements.push(renderEvidenceList(evidence,{area:area.value,from:visible[0]?.date,through:visible.at(-1)?.date},reference?"Evidencias del periodo A":"Evidencias del periodo"));
     detail.replaceChildren(...elements);
     reset.hidden=selected===null;
   }
@@ -175,7 +177,9 @@ export function renderActivity(root,data){
       const b=el("button","calendar-day");b.type="button";b.dataset.date=iso;b.disabled=!d;
       const total=d?value(d):null;
       b.dataset.level=String(total?Math.min(4,Math.ceil(total/max*4)):0);
-      b.setAttribute("aria-label",dateLabel(iso)+": "+(d?total+" commits":"fuera del periodo auditado"));
+      const evidenceCount=d?filterEvidence(evidence,{area:area.value,from:iso,through:iso}).length:0;
+      b.dataset.evidence=String(evidenceCount);
+      b.setAttribute("aria-label",dateLabel(iso)+": "+(d?total+" commits":"fuera del periodo auditado")+(evidenceCount?", "+evidenceCount+" evidencias":""));
       b.setAttribute("aria-pressed",String(iso===selected));
       b.append(el("span","",String(n)),el("strong","",d?fmt.format(total):"–"));
       b.addEventListener("click",()=>{selected=iso;updateSelection()});

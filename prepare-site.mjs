@@ -5,7 +5,7 @@ import {validate,publicMediaPaths} from "./schema.mjs";
 const root=process.cwd();
 const out=resolve(root,"dist");
 const data=validate(JSON.parse(await readFile(join(root,"data/content.json"),"utf8")));
-const files=new Set(["index.html","styles.css","app.mjs","activity.mjs","areas.mjs","schema.mjs","data/content.json"]);
+const files=new Set(["index.html","styles.css","app.mjs","activity.mjs","areas.mjs","evidence.mjs","schema.mjs","data/content.json"]);
 for(const path of publicMediaPaths(data))files.add(path);
 await mkdir(out,{recursive:false}); // refuse to reuse a directory with stale/private files
 for(const path of files){

@@ -5,6 +5,8 @@ import {validate,publicMediaPaths,ART_SOURCE_LABELS,ACTIVITY_AREAS} from "../sch
 
 import {summarizeArea,monthlyArea} from "../areas.mjs";
 
+import {collectEvidence,filterEvidence} from "../evidence.mjs";
+
 const fixture=()=>({
   schema:1,status:"approved",as_of:"2000-01-02",
   metrics:[{id:"external_models",label:"Modelos externos documentados",value:2,
@@ -100,4 +102,35 @@ test("thematic summaries preserve zero days and use the whole period denominator
   assert.equal(summarizeArea([rows[1]],"models").share,null);
   assert.equal(summarizeArea(rows,"audio").share,0);
   assert.throws(()=>summarizeArea(rows,"private"));
+});
+
+function evidenceFixture(){
+  const d=fixture();
+  Object.assign(d.timeline[0],{id:"synthetic-entry",areas:["narrative"]});
+  d.art_studies=[{...study(),areas:["models","environments"]}];
+  d.plans[0].illustrations=[{id:"test-plan",areas:["environments"],path:"media/test-plan.png",date:"2000-01-02",alt:"Test plan",caption:"Synthetic"}];
+  return d;
+}
+test("explicit evidence metadata preserves media allowlist and selects by date and area",()=>{
+  const d=validate(evidenceFixture()),items=collectEvidence(d);
+  assert.equal(items.length,3);
+  assert.deepEqual(filterEvidence(items,{area:"environments",from:"2000-01-02",through:"2000-01-02"}).map(x=>x.anchor),["evidence-plan-test-plan","evidence-study-test-art"]);
+  assert.deepEqual(filterEvidence(items,{area:"models"}).map(x=>x.anchor),["evidence-study-test-art"]);
+  assert.deepEqual(filterEvidence(items,{area:"narrative"}).map(x=>x.anchor),["evidence-milestone-synthetic-entry"]);
+  assert.equal(filterEvidence(items,{area:"audio"}).length,0);
+  assert.equal(filterEvidence(items,{from:"2000-01-01",through:"2000-01-01"}).length,1);
+  assert.deepEqual(publicMediaPaths(d),["media/test-plan.png","media/test-before.png","media/test-after.png"]);
+  assert.equal(collectEvidence(validate(fixture())).length,0);
+});
+test("reject invalid, duplicate, incomplete or private evidence metadata",()=>{
+  for(const mutate of [
+    d=>d.timeline[0].areas=[],d=>d.timeline[0].areas=["models","models"],
+    d=>d.timeline[0].areas=["private"],d=>d.timeline[0].areas=["constructor"],
+    d=>delete d.timeline[0].id,d=>delete d.timeline[0].areas,
+    d=>d.timeline[0].id="../escape",d=>d.timeline.push({...d.timeline[0]}),
+    d=>d.art_studies[0].areas="models",d=>d.art_studies[0].areas=[null],
+    d=>d.plans[0].illustrations[0].private_path="secret",
+    d=>d.plans[0].illustrations.push({...d.plans[0].illustrations[0]}),
+    d=>delete d.plans[0].illustrations[0].id
+  ]){const d=evidenceFixture();mutate(d);assert.throws(()=>validate(d));}
 });

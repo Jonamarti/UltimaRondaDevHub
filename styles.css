@@ -79,3 +79,17 @@
 .area-daily .table-scroll{max-height:18rem}
 @media(max-width:700px){.area-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.area-stat strong{font-size:1.3rem}.area-link{padding:.65rem}.area-panel{padding:.9rem}}
+
+/* Editorial evidence links: no duplicate image nodes or inferred dates. */
+.period-evidence{border-top:1px solid var(--line);margin-top:1.15rem;padding-top:.85rem}
+.period-evidence h4{margin:0 0 .45rem;font-size:1rem}
+.period-evidence p{margin:.35rem 0}
+.evidence-list{list-style:none;padding:0;margin:.65rem 0;display:grid;gap:.45rem;max-height:24rem;overflow:auto}
+.evidence-link-row{border:1px solid var(--line);padding:.6rem .7rem;min-width:0;background:var(--bg)}
+.evidence-link-row p{font-size:.77rem;margin:0 0 .15rem;overflow-wrap:anywhere}
+.evidence-link-row a{color:var(--teal);font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
+.evidence-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.evidence-tag{font-size:.75rem;color:var(--teal);border:1px solid var(--line);padding:.15rem .4rem;border-radius:3px}
+[id^="evidence-"]{scroll-margin-top:1rem}
+.calendar-day{position:relative}
+.calendar-day[data-evidence]:not([data-evidence="0"])::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--bg)}
