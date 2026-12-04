@@ -32,11 +32,42 @@ export function mediaPath(value){
   if(typeof value!=="string"||!/^media\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|avif)$/i.test(value))fail("Ruta de imagen no permitida");
   return value;
 }
+export const ACTIVITY_AREAS=Object.freeze({
+  models:"Modelos 3D",environments:"Escenarios",animations:"Animaciones",
+  narrative:"Narrativa",audio:"Audio",gameplay:"Jugabilidad",
+  interface:"Interfaz",technical:"Calidad técnica"
+});
+const ACTIVITY_INTENTS=["feature_hint","fix_hint","performance_hint","test_hint",
+  "documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified"];
+function validateActivity(a,end){
+  object(a,["scope","timezone","classification","from","through","days"]);
+  if(a.scope!=="game_first_parent_commits"||a.timezone!=="Europe/Madrid"||a.classification!=="path_rules_v1")fail("Método de actividad no permitido");
+  day(a.from);before(a.through,end);
+  if(a.from>a.through)fail("Periodo de actividad invertido");
+  array(a.days,4000);
+  const start=Date.parse(a.from+"T00:00:00Z");
+  const duration=(Date.parse(a.through+"T00:00:00Z")-start)/86400000+1;
+  if(a.days.length!==duration)fail("Calendario de actividad incompleto");
+  for(const [i,d] of a.days.entries()){
+    object(d,["date","commits","areas","unclassified_commits","commits_with_unclassified_paths","intents"]);
+    if(d.date!==new Date(start+i*86400000).toISOString().slice(0,10))fail("Día de actividad ausente, repetido o desordenado");
+    count(d.commits);
+    object(d.areas,Object.keys(ACTIVITY_AREAS));object(d.intents,ACTIVITY_INTENTS);
+    count(d.unclassified_commits);count(d.commits_with_unclassified_paths);
+    for(const n of [...Object.values(d.areas),...Object.values(d.intents),d.unclassified_commits,d.commits_with_unclassified_paths]){
+      count(n);if(n>d.commits)fail("Recuento de actividad incoherente");
+    }
+    const classified=d.commits-d.unclassified_commits;
+    if(Math.max(...Object.values(d.areas))>classified||Object.values(d.areas).reduce((a,b)=>a+b,0)<classified)fail("Cobertura de clasificación incoherente");
+    if(Object.values(d.intents).reduce((a,b)=>a+b,0)!==d.commits)fail("Intenciones incoherentes");
+  }
+}
+
 export function validate(data){
   if(!data||data.schema!==1)fail("Versión de esquema no admitida");
   if(data.status==="unpublished"){object(data,["schema","status"]);return data;}
   if(data.status!=="approved")fail("El contenido no está aprobado");
-  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies"]);
+  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies","activity"]);
   const end=day(data.as_of);
   array(data.metrics,3);const ids=new Set();
   for(const m of data.metrics){
@@ -86,6 +117,7 @@ export function validate(data){
       if(study.before.path===study.after.path)fail("Comparativa con imágenes idénticas");
     }
   }
+  if(Object.hasOwn(data,"activity"))validateActivity(data.activity,end);
   object(data.coverage,["catalog_incomplete","plan_history_incomplete"]);
   bool(data.coverage.catalog_incomplete);bool(data.coverage.plan_history_incomplete);
   array(data.notes,12);for(const n of data.notes)str(n,700);
