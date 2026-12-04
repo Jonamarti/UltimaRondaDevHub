@@ -14,10 +14,10 @@ function svgEl(tag,attrs={},text){
   return n;
 }
 export function summarize(days){
-  const out={commits:0,activeDays:0,unclassified:0,partial:0,areas:Object.fromEntries(KEYS.map(k=>[k,0]))};
+  const out={commits:0,activeDays:0,unclassified:0,coordination:0,partial:0,areas:Object.fromEntries(KEYS.map(k=>[k,0]))};
   for(const d of days){
     out.commits+=d.commits;out.activeDays+=d.commits>0?1:0;
-    out.unclassified+=d.unclassified_commits;out.partial+=d.commits_with_unclassified_paths;
+    out.unclassified+=d.unclassified_commits;out.coordination+=d.coordination_only_commits??0;out.partial+=d.commits_with_unclassified_paths;
     for(const k of KEYS)out.areas[k]+=d.areas[k];
   }
   return out;
@@ -71,7 +71,7 @@ export function renderActivity(root,data){
   left.append(calTitle,el("p","muted","Los números indican commits del área seleccionada, o el total. Un guion indica un día fuera del periodo auditado."),cal);
   const detail=el("div");detail.id="activity-detail";detail.setAttribute("aria-live","polite");right.append(detail);
   layout.append(left,right);
-  const caveat=el("p","muted activity-disclaimer","Clasificación automática por rutas (v1), no exclusiva. La suma de áreas puede superar el total. Un cero no demuestra ausencia de trabajo local o en otros repositorios. No equivale al porcentaje terminado.");
+  const caveat=el("p","muted activity-disclaimer","Clasificación automática por rutas, no exclusiva. La suma de áreas puede superar el total. Un cero no demuestra ausencia de trabajo local o en otros repositorios. No equivale al porcentaje terminado.");
   root.replaceChildren(toolbar,layout,caveat);
   let selected=null;
   function periodDays(){
@@ -86,7 +86,7 @@ export function renderActivity(root,data){
     const heading=selected?dateLabel(selected):range.value==="month"?mf.format(dayDate(month.value+"-01")):range.value==="all"?"Todo el histórico":"Últimos "+range.value+" días";
     const stat=el("div","activity-summary");
     stat.append(statistic(summary.commits,"commits"),statistic(summary.activeDays,"días activos"));
-    const coverage=el("p","muted",fmt.format(summary.unclassified)+" sin área asignada · "+fmt.format(summary.partial)+" con rutas sin clasificar.");
+    const coverage=el("p","muted",data.classification==="path_rules_v2"?fmt.format(summary.coordination)+" solo coordinación · "+fmt.format(summary.unclassified-summary.coordination)+" otros sin área asignada · "+fmt.format(summary.partial)+" con rutas sin clasificar.":fmt.format(summary.unclassified)+" sin área asignada · "+fmt.format(summary.partial)+" con rutas sin clasificar.");
     const table=el("div","activity-areas");
     for(const k of KEYS){
       const row=el("div","activity-area"),bar=el("div","activity-bar"),fill=el("span");

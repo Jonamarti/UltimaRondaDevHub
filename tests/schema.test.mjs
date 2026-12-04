@@ -76,3 +76,14 @@ test("activity rejects gaps, raw evidence, invalid counts and unknown methods",(
     a=>a.classification="arbitrary",a=>a.through="2000-01-03",a=>a.days[0].commits=-1
   ]){const d=fixture();d.activity=activityFixture();mutate(d.activity);assert.throws(()=>validate(d));}
 });
+
+test("v2 separates coordination and preserves backwards compatibility",()=>{
+  const d=fixture();d.activity=activityFixture();d.activity.classification="path_rules_v2";
+  for(const day of d.activity.days)day.coordination_only_commits=0;
+  d.activity.days[0].areas.models=0;d.activity.days[0].unclassified_commits=2;d.activity.days[0].coordination_only_commits=2;
+  assert.equal(validate(d).activity.days[0].coordination_only_commits,2);
+  d.activity.days[0].coordination_only_commits=3;assert.throws(()=>validate(d));
+  d.activity.days[0].coordination_only_commits=2;d.activity.days[0].commits_with_unclassified_paths=1;assert.throws(()=>validate(d));
+  d.activity.days[0].commits_with_unclassified_paths=0;delete d.activity.days[1].coordination_only_commits;assert.throws(()=>validate(d));
+  d.activity.classification="path_rules_v1";assert.throws(()=>validate(d));
+});

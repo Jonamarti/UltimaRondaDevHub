@@ -35,9 +35,9 @@ AREA_KEYS=("models","environments","animations","narrative","audio","gameplay","
 INTENT_KEYS=("feature_hint","fix_hint","performance_hint","test_hint","documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified")
 def activity_day(day,count):
     return {"date":day,"commits":count,"areas":{k:count if k in ("models","animations") else 0 for k in AREA_KEYS},
-            "unclassified_commits":0,"commits_with_unclassified_paths":0,
+            "unclassified_commits":0,"coordination_only_commits":0,"commits_with_unclassified_paths":0,
             "intents":{k:count if k=="unspecified" else 0 for k in INTENT_KEYS}}
-FIXTURE["activity"]={"scope":"game_first_parent_commits","timezone":"Europe/Madrid","classification":"path_rules_v1",
+FIXTURE["activity"]={"scope":"game_first_parent_commits","timezone":"Europe/Madrid","classification":"path_rules_v2",
                      "from":"2000-01-01","through":"2000-01-02","days":[activity_day("2000-01-01",2),activity_day("2000-01-02",0)]}
 Path("qa").mkdir(exist_ok=True)
 with sync_playwright() as pw:
@@ -91,6 +91,7 @@ with sync_playwright() as pw:
         assert page.locator('button[data-date="2000-01-01"] strong').inner_text()=="0"
         page.locator("#activity-range").select_option("all")
         assert page.locator("#activity-detail .activity-area").count()==8
+        assert "solo coordinación" in page.locator("#activity-detail").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.locator("#actividad").screenshot(path=f"qa/{name}-activity.png")
         page.screenshot(path=f"qa/{name}-synthetic.png",full_page=True)

@@ -41,7 +41,7 @@ const ACTIVITY_INTENTS=["feature_hint","fix_hint","performance_hint","test_hint"
   "documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified"];
 function validateActivity(a,end){
   object(a,["scope","timezone","classification","from","through","days"]);
-  if(a.scope!=="game_first_parent_commits"||a.timezone!=="Europe/Madrid"||a.classification!=="path_rules_v1")fail("Método de actividad no permitido");
+  if(a.scope!=="game_first_parent_commits"||a.timezone!=="Europe/Madrid"||!["path_rules_v1","path_rules_v2"].includes(a.classification))fail("Método de actividad no permitido");
   day(a.from);before(a.through,end);
   if(a.from>a.through)fail("Periodo de actividad invertido");
   array(a.days,4000);
@@ -49,13 +49,19 @@ function validateActivity(a,end){
   const duration=(Date.parse(a.through+"T00:00:00Z")-start)/86400000+1;
   if(a.days.length!==duration)fail("Calendario de actividad incompleto");
   for(const [i,d] of a.days.entries()){
-    object(d,["date","commits","areas","unclassified_commits","commits_with_unclassified_paths","intents"]);
+    const fields=["date","commits","areas","unclassified_commits","commits_with_unclassified_paths","intents"];
+    if(a.classification==="path_rules_v2")fields.push("coordination_only_commits");
+    object(d,fields);
     if(d.date!==new Date(start+i*86400000).toISOString().slice(0,10))fail("Día de actividad ausente, repetido o desordenado");
     count(d.commits);
     object(d.areas,Object.keys(ACTIVITY_AREAS));object(d.intents,ACTIVITY_INTENTS);
     count(d.unclassified_commits);count(d.commits_with_unclassified_paths);
     for(const n of [...Object.values(d.areas),...Object.values(d.intents),d.unclassified_commits,d.commits_with_unclassified_paths]){
       count(n);if(n>d.commits)fail("Recuento de actividad incoherente");
+    }
+    if(a.classification==="path_rules_v2"){
+      count(d.coordination_only_commits);
+      if(d.coordination_only_commits>d.unclassified_commits||d.commits_with_unclassified_paths>d.commits-d.coordination_only_commits)fail("Recuento de coordinación incoherente");
     }
     const classified=d.commits-d.unclassified_commits;
     if(Math.max(...Object.values(d.areas))>classified||Object.values(d.areas).reduce((a,b)=>a+b,0)<classified)fail("Cobertura de clasificación incoherente");
