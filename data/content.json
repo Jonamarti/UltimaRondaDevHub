@@ -840,6 +840,134 @@
         "path": "media/arte/2026-10-24-oficina-despues.png",
         "alt": "Mismo encuadre con silla de oficina detallada, accesorios y objetos sobre el escritorio."
       }
+    },
+    {
+      "id": "banco-galeria-20261201",
+      "location": "Centro comercial",
+      "date": "2026-12-01",
+      "title": "Banco de la galería",
+      "description": "Pasada de revisión de atrezo. El conjunto de bancos traía piezas de repuesto del kit (conectores y un banco sin respaldo) que quedaban flotando junto al banco montado; se retiraron. La captura anterior conserva además el suelo provisional de la galería.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-01-itsasargi-banco-antes.jpg",
+        "alt": "Galería con banco, maceta y piezas sueltas flotando bajo el banco sobre un suelo azul provisional."
+      },
+      "after": {
+        "path": "media/arte/2026-12-01-itsasargi-banco-despues.jpg",
+        "alt": "Mismo encuadre con suelo de terrazo y el banco sin piezas sueltas."
+      }
+    },
+    {
+      "id": "etiquetas-tienda-20261201",
+      "location": "Centro comercial",
+      "date": "2026-12-01",
+      "title": "Etiquetas de la tienda de electrónica",
+      "description": "Las etiquetas de las baldas quedaban unos centímetros por delante del mueble, en el aire. Ahora van sobre la tira de precios del canto. En la captura anterior el suelo y la pared aún eran provisionales.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-01-itsasargi-etiquetas-antes.jpg",
+        "alt": "Estanterías de televisores con etiquetas flotando delante de las baldas."
+      },
+      "after": {
+        "path": "media/arte/2026-12-01-itsasargi-etiquetas-despues.jpg",
+        "alt": "Mismo encuadre con las etiquetas en el canto de las baldas, pared con zócalo y suelo de terrazo."
+      }
+    },
+    {
+      "id": "control-esquina-20261202",
+      "location": "Centro comercial",
+      "date": "2026-12-02",
+      "title": "Iluminación del centro de control: esquina",
+      "description": "Propuesta de iluminación global horneada para interiores, todavía en revisión y no integrada en el juego. Las caras de muro terminan en el techo de cada sala y el falso techo ya no atraviesa los muros, con lo que la esquina recibe una transición de luz más suave.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-02-control-esquina-antes.jpg",
+        "alt": "Esquina del centro de control con luminaria de techo y la unión entre muros más oscura."
+      },
+      "after": {
+        "path": "media/arte/2026-12-02-control-esquina-despues.jpg",
+        "alt": "Mismo encuadre con la luz repartida de forma más suave en la esquina y el techo."
+      }
+    },
+    {
+      "id": "control-union-techo-20261202",
+      "location": "Centro comercial",
+      "date": "2026-12-02",
+      "title": "Iluminación del centro de control: unión con el techo",
+      "description": "Detalle de la misma propuesta en revisión. La unión entre muro y falso techo era el punto donde la luz horneada se cortaba; con la geometría corregida y más resolución de mapa de luz la unión queda limpia.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-02-control-union-techo-antes.jpg",
+        "alt": "Primer plano de la unión entre muro y falso techo junto a una luminaria."
+      },
+      "after": {
+        "path": "media/arte/2026-12-02-control-union-techo-despues.jpg",
+        "alt": "Mismo encuadre con la unión entre muro y techo más continua."
+      }
+    },
+    {
+      "id": "galeria-suelo-20261202",
+      "location": "Centro comercial",
+      "date": "2026-12-02",
+      "title": "Iluminación de la galería comercial",
+      "description": "Vista lejana de la galería con la misma propuesta de iluminación horneada, todavía en revisión. Sirve para comprobar que el cambio no altera el reparto de luz en espacios grandes.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-02-galeria-suelo-antes.jpg",
+        "alt": "Galería comercial con hilera de luminarias y escaparates al fondo."
+      },
+      "after": {
+        "path": "media/arte/2026-12-02-galeria-suelo-despues.jpg",
+        "alt": "Mismo encuadre con la propuesta de iluminación horneada."
+      }
+    },
+    {
+      "id": "pasillo-servicio-20261202",
+      "location": "Centro comercial",
+      "date": "2026-12-02",
+      "title": "Iluminación del pasillo de servicio",
+      "description": "Pasillo largo de servicio con la propuesta de iluminación horneada en revisión. La diferencia es deliberadamente sutil: el objetivo era corregir las esquinas sin cambiar el carácter de los espacios ya ajustados.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-02-pasillo-servicio-antes.jpg",
+        "alt": "Pasillo de servicio largo y oscuro con luminarias en el techo."
+      },
+      "after": {
+        "path": "media/arte/2026-12-02-pasillo-servicio-despues.jpg",
+        "alt": "Mismo encuadre con la propuesta de iluminación horneada."
+      }
+    },
+    {
+      "id": "dojo-chaqueta-20261201",
+      "location": "Dojo",
+      "date": "2026-12-01",
+      "title": "Chaqueta en el vestuario del dojo",
+      "description": "Ajuste de atrezo: la chaqueta colgada quedaba por debajo de las perchas y separada del muro; ahora está a la altura de la percha y apoyada en la pared.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-01-dojo-chaqueta-antes.jpg",
+        "alt": "Vestuario con chaqueta colgada demasiado baja y separada de la pared."
+      },
+      "after": {
+        "path": "media/arte/2026-12-01-dojo-chaqueta-despues.jpg",
+        "alt": "Mismo encuadre con la chaqueta a la altura de la percha y contra el muro."
+      }
+    },
+    {
+      "id": "dojo-luces-tatami-20261201",
+      "location": "Dojo",
+      "date": "2026-12-01",
+      "title": "Luminarias sobre el tatami",
+      "description": "Las pantallas fluorescentes colgaban bajo el techo sin ninguna sujeción visible. Se añadieron tirantes y se revisó el reparto de luz sobre la zona de práctica.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-01-dojo-luces-tatami-antes.jpg",
+        "alt": "Sala del tatami vista desde la galería, con luminarias suspendidas sin sujeción."
+      },
+      "after": {
+        "path": "media/arte/2026-12-01-dojo-luces-tatami-despues.jpg",
+        "alt": "Mismo encuadre con luminarias sujetas por tirantes y la galería iluminada de forma más cálida."
+      }
     }
   ]
 }
