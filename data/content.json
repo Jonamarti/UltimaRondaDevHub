@@ -882,6 +882,274 @@
         "models",
         "environments"
       ]
+    },
+    {
+      "id": "banco-galeria-20261201",
+      "location": "Centro comercial",
+      "date": "2026-12-01",
+      "title": "Banco de la galería",
+      "description": "Pasada de revisión de atrezo. El conjunto de bancos traía piezas de repuesto del kit (conectores y un banco sin respaldo) que quedaban flotando junto al banco montado; se retiraron. La captura anterior conserva además el suelo provisional de la galería.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-01-itsasargi-banco-antes.jpg",
+        "alt": "Galería con banco, maceta y piezas sueltas flotando bajo el banco sobre un suelo azul provisional."
+      },
+      "after": {
+        "path": "media/arte/2026-12-01-itsasargi-banco-despues.jpg",
+        "alt": "Mismo encuadre con suelo de terrazo y el banco sin piezas sueltas."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "etiquetas-tienda-20261201",
+      "location": "Centro comercial",
+      "date": "2026-12-01",
+      "title": "Etiquetas de la tienda de electrónica",
+      "description": "Las etiquetas de las baldas quedaban unos centímetros por delante del mueble, en el aire. Ahora van sobre la tira de precios del canto. En la captura anterior el suelo y la pared aún eran provisionales.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-01-itsasargi-etiquetas-antes.jpg",
+        "alt": "Estanterías de televisores con etiquetas flotando delante de las baldas."
+      },
+      "after": {
+        "path": "media/arte/2026-12-01-itsasargi-etiquetas-despues.jpg",
+        "alt": "Mismo encuadre con las etiquetas en el canto de las baldas, pared con zócalo y suelo de terrazo."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "control-esquina-20261202",
+      "location": "Centro comercial",
+      "date": "2026-12-02",
+      "title": "Iluminación del centro de control: esquina",
+      "description": "Propuesta de iluminación global horneada para interiores, todavía en revisión y no integrada en el juego. Las caras de muro terminan en el techo de cada sala y el falso techo ya no atraviesa los muros, con lo que la esquina recibe una transición de luz más suave.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-02-control-esquina-antes.jpg",
+        "alt": "Esquina del centro de control con luminaria de techo y la unión entre muros más oscura."
+      },
+      "after": {
+        "path": "media/arte/2026-12-02-control-esquina-despues.jpg",
+        "alt": "Mismo encuadre con la luz repartida de forma más suave en la esquina y el techo."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "control-union-techo-20261202",
+      "location": "Centro comercial",
+      "date": "2026-12-02",
+      "title": "Iluminación del centro de control: unión con el techo",
+      "description": "Detalle de la misma propuesta en revisión. La unión entre muro y falso techo era el punto donde la luz horneada se cortaba; con la geometría corregida y más resolución de mapa de luz la unión queda limpia.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-02-control-union-techo-antes.jpg",
+        "alt": "Primer plano de la unión entre muro y falso techo junto a una luminaria."
+      },
+      "after": {
+        "path": "media/arte/2026-12-02-control-union-techo-despues.jpg",
+        "alt": "Mismo encuadre con la unión entre muro y techo más continua."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "galeria-suelo-20261202",
+      "location": "Centro comercial",
+      "date": "2026-12-02",
+      "title": "Iluminación de la galería comercial",
+      "description": "Vista lejana de la galería con la misma propuesta de iluminación horneada, todavía en revisión. Sirve para comprobar que el cambio no altera el reparto de luz en espacios grandes.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-02-galeria-suelo-antes.jpg",
+        "alt": "Galería comercial con hilera de luminarias y escaparates al fondo."
+      },
+      "after": {
+        "path": "media/arte/2026-12-02-galeria-suelo-despues.jpg",
+        "alt": "Mismo encuadre con la propuesta de iluminación horneada."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "pasillo-servicio-20261202",
+      "location": "Centro comercial",
+      "date": "2026-12-02",
+      "title": "Iluminación del pasillo de servicio",
+      "description": "Pasillo largo de servicio con la propuesta de iluminación horneada en revisión. La diferencia es deliberadamente sutil: el objetivo era corregir las esquinas sin cambiar el carácter de los espacios ya ajustados.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-02-pasillo-servicio-antes.jpg",
+        "alt": "Pasillo de servicio largo y oscuro con luminarias en el techo."
+      },
+      "after": {
+        "path": "media/arte/2026-12-02-pasillo-servicio-despues.jpg",
+        "alt": "Mismo encuadre con la propuesta de iluminación horneada."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "dojo-chaqueta-20261201",
+      "location": "Dojo",
+      "date": "2026-12-01",
+      "title": "Chaqueta en el vestuario del dojo",
+      "description": "Ajuste de atrezo: la chaqueta colgada quedaba por debajo de las perchas y separada del muro; ahora está a la altura de la percha y apoyada en la pared.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-01-dojo-chaqueta-antes.jpg",
+        "alt": "Vestuario con chaqueta colgada demasiado baja y separada de la pared."
+      },
+      "after": {
+        "path": "media/arte/2026-12-01-dojo-chaqueta-despues.jpg",
+        "alt": "Mismo encuadre con la chaqueta a la altura de la percha y contra el muro."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "dojo-luces-tatami-20261201",
+      "location": "Dojo",
+      "date": "2026-12-01",
+      "title": "Luminarias sobre el tatami",
+      "description": "Las pantallas fluorescentes colgaban bajo el techo sin ninguna sujeción visible. Se añadieron tirantes y se revisó el reparto de luz sobre la zona de práctica.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-12-01-dojo-luces-tatami-antes.jpg",
+        "alt": "Sala del tatami vista desde la galería, con luminarias suspendidas sin sujeción."
+      },
+      "after": {
+        "path": "media/arte/2026-12-01-dojo-luces-tatami-despues.jpg",
+        "alt": "Mismo encuadre con luminarias sujetas por tirantes y la galería iluminada de forma más cálida."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "aparcamiento-rampa-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: rampa de acceso",
+      "description": "Primera pasada de arte del aparcamiento subterráneo. La rampa de entrada estaba prácticamente a oscuras; ahora tiene luminarias en el techo, muros con material y barreras con franjas rojas y blancas.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-rampa-antes.jpg",
+        "alt": "Rampa de acceso casi negra con una barrera roja lisa y un poste amarillo."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-rampa-despues.jpg",
+        "alt": "Mismo encuadre con luminarias en el techo, muros iluminados y barreras con franjas rojas y blancas."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "aparcamiento-garita-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: garita",
+      "description": "Interior de la garita del aparcamiento. Se añadió señalización sobre la puerta, el monitor del mostrador pasó a ser un equipo de época y se ajustó la luz de los fluorescentes.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-garita-antes.jpg",
+        "alt": "Garita con mostrador azul, silla de oficina y monitor plano junto a una puerta abierta."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-garita-despues.jpg",
+        "alt": "Mismo encuadre con un monitor de tubo en el mostrador y un cartel sobre la puerta."
+      },
+      "areas": [
+        "models",
+        "environments"
+      ]
+    },
+    {
+      "id": "aparcamiento-plazas-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: zona de plazas",
+      "description": "Vista general de la planta. Los pilares pasan del blanco a un acabado gris con banda roja y rótulo de plaza, y la iluminación se reparte de forma más uniforme en lugar de concentrarse en el techo.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-plazas-antes.jpg",
+        "alt": "Planta de aparcamiento oscura con pilares blancos y un coche azul a media distancia."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-plazas-despues.jpg",
+        "alt": "Mismo encuadre con pilares grises señalizados, luminarias colgantes y la planta iluminada de forma uniforme."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "aparcamiento-furgoneta-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: furgoneta",
+      "description": "La furgoneta provisional, de bloques y color plano, se sustituyó por un modelo con detalle. Los pilares cercanos llevan ya el rótulo de plaza y protecciones en las esquinas.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-furgoneta-antes.jpg",
+        "alt": "Furgoneta azul hecha de bloques simples entre pilares blancos."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-furgoneta-despues.jpg",
+        "alt": "Mismo encuadre con una furgoneta blanca detallada, luminarias colgantes y un pilar rotulado A05."
+      },
+      "areas": [
+        "models",
+        "environments"
+      ]
+    },
+    {
+      "id": "aparcamiento-acceso-peatonal-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: acceso peatonal",
+      "description": "Acceso a los ascensores y la escalera. Se añadió un rótulo bilingüe de planta, un paso de cebra y marcas amarillas en el suelo para guiar al jugador hacia la salida peatonal.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-acceso-peatonal-antes.jpg",
+        "alt": "Vestíbulo de ascensores y escalera al fondo de la planta, sin señalización."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-acceso-peatonal-despues.jpg",
+        "alt": "Mismo encuadre con un rótulo verde de planta P-1, paso de cebra y marcas amarillas en el suelo."
+      },
+      "areas": [
+        "environments"
+      ]
+    },
+    {
+      "id": "aparcamiento-parking-este-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: ala este",
+      "description": "Ala este de la planta. Además del cambio de acabado en los pilares, cada uno lleva el código de su plaza para que el jugador pueda orientarse en un espacio repetitivo.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-parking-este-antes.jpg",
+        "alt": "Fila de pilares blancos con banda roja en una planta oscura."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-parking-este-despues.jpg",
+        "alt": "Mismo encuadre con pilares grises, uno de ellos rotulado C12, y luminarias colgantes."
+      },
+      "areas": [
+        "environments"
+      ]
     }
   ],
   "activity": {
