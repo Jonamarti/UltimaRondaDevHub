@@ -4,6 +4,11 @@ const allowedMetrics={
   external_materials:"Conjuntos de materiales externos documentados",
   original_models:"Modelos originales documentados en manifiestos"
 };
+export const ART_SOURCE_LABELS=Object.freeze({
+  unity_editor:"Capturas del editor de Unity",
+  unity_review_build:"Capturas de una versión independiente de revisión artística",
+  unity_campaign_build:"Capturas de una versión de campaña"
+});
 function fail(message){throw new Error(message);}
 function object(value, required, optional=[]){
   if(!value||typeof value!=="object"||Array.isArray(value))fail("Objeto inválido");
@@ -27,11 +32,60 @@ export function mediaPath(value){
   if(typeof value!=="string"||!/^media\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|avif)$/i.test(value))fail("Ruta de imagen no permitida");
   return value;
 }
+export const ACTIVITY_AREAS=Object.freeze({
+  models:"Modelos 3D",environments:"Escenarios",animations:"Animaciones",
+  narrative:"Narrativa",audio:"Audio",gameplay:"Jugabilidad",
+  interface:"Interfaz",technical:"Calidad técnica"
+});
+function validateAreas(value){
+  array(value,Object.keys(ACTIVITY_AREAS).length);
+  if(!value.length||new Set(value).size!==value.length||
+     value.some(k=>typeof k!=="string"||!Object.hasOwn(ACTIVITY_AREAS,k)))fail("Áreas editoriales inválidas");
+}
+function taggedIdentity(value,ids){
+  const hasId=Object.hasOwn(value,"id"),hasAreas=Object.hasOwn(value,"areas");
+  if(hasId!==hasAreas)fail("La evidencia etiquetada necesita un identificador y áreas");
+  if(!hasId)return;
+  if(typeof value.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(value.id)||ids.has(value.id))fail("Identificador de evidencia inválido o repetido");
+  ids.add(value.id);validateAreas(value.areas);
+}
+const ACTIVITY_INTENTS=["feature_hint","fix_hint","performance_hint","test_hint",
+  "documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified"];
+function validateActivity(a,end){
+  object(a,["scope","timezone","classification","from","through","days"]);
+  if(a.scope!=="game_first_parent_commits"||a.timezone!=="Europe/Madrid"||!["path_rules_v1","path_rules_v2"].includes(a.classification))fail("Método de actividad no permitido");
+  day(a.from);before(a.through,end);
+  if(a.from>a.through)fail("Periodo de actividad invertido");
+  array(a.days,4000);
+  const start=Date.parse(a.from+"T00:00:00Z");
+  const duration=(Date.parse(a.through+"T00:00:00Z")-start)/86400000+1;
+  if(a.days.length!==duration)fail("Calendario de actividad incompleto");
+  for(const [i,d] of a.days.entries()){
+    const fields=["date","commits","areas","unclassified_commits","commits_with_unclassified_paths","intents"];
+    if(a.classification==="path_rules_v2")fields.push("coordination_only_commits");
+    object(d,fields);
+    if(d.date!==new Date(start+i*86400000).toISOString().slice(0,10))fail("Día de actividad ausente, repetido o desordenado");
+    count(d.commits);
+    object(d.areas,Object.keys(ACTIVITY_AREAS));object(d.intents,ACTIVITY_INTENTS);
+    count(d.unclassified_commits);count(d.commits_with_unclassified_paths);
+    for(const n of [...Object.values(d.areas),...Object.values(d.intents),d.unclassified_commits,d.commits_with_unclassified_paths]){
+      count(n);if(n>d.commits)fail("Recuento de actividad incoherente");
+    }
+    if(a.classification==="path_rules_v2"){
+      count(d.coordination_only_commits);
+      if(d.coordination_only_commits>d.unclassified_commits||d.commits_with_unclassified_paths>d.commits-d.coordination_only_commits)fail("Recuento de coordinación incoherente");
+    }
+    const classified=d.commits-d.unclassified_commits;
+    if(Math.max(...Object.values(d.areas))>classified||Object.values(d.areas).reduce((a,b)=>a+b,0)<classified)fail("Cobertura de clasificación incoherente");
+    if(Object.values(d.intents).reduce((a,b)=>a+b,0)!==d.commits)fail("Intenciones incoherentes");
+  }
+}
+
 export function validate(data){
   if(!data||data.schema!==1)fail("Versión de esquema no admitida");
   if(data.status==="unpublished"){object(data,["schema","status"]);return data;}
   if(data.status!=="approved")fail("El contenido no está aprobado");
-  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies"]);
+  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies","activity"]);
   const end=day(data.as_of);
   array(data.metrics,3);const ids=new Set();
   for(const m of data.metrics){
@@ -47,11 +101,11 @@ export function validate(data){
     }
     if(last!==end||m.history.at(-1).value!==m.value)fail("Serie no coincide con cierre");
   }
-  array(data.timeline,500);
+  array(data.timeline,500);const timelineIds=new Set();
   for(const e of data.timeline){
-    object(e,["date","title","description"]);before(e.date,end);str(e.title,140);str(e.description,1500);
+    object(e,["date","title","description"],["id","areas"]);before(e.date,end);str(e.title,140);str(e.description,1500);taggedIdentity(e,timelineIds);
   }
-  array(data.plans,30);const labels=new Set();
+  array(data.plans,30);const labels=new Set(),illustrationIds=new Set();
   for(const p of data.plans){
     object(p,["label","first_documented","last_revision","version_events","room_rectangle_change_events"],["illustrations"]);
     str(p.label,100);if(labels.has(p.label))fail("Ubicación repetida");labels.add(p.label);
@@ -62,25 +116,27 @@ export function validate(data){
     if(Object.hasOwn(p,"illustrations")){
       array(p.illustrations,24);
       for(const img of p.illustrations){
-        object(img,["path","alt","caption","date"]);mediaPath(img.path);str(img.alt,250);str(img.caption,350);before(img.date,end);
+        object(img,["path","alt","caption","date"],["id","areas"]);mediaPath(img.path);str(img.alt,250);str(img.caption,350);before(img.date,end);taggedIdentity(img,illustrationIds);
       }
     }
   }
   if(Object.hasOwn(data,"art_studies")){
     array(data.art_studies,50);const studyIds=new Set();
     for(const study of data.art_studies){
-      object(study,["id","location","date","title","description","source_type","before","after"]);
+      object(study,["id","location","date","title","description","source_type","before","after"],["areas"]);
+      if(Object.hasOwn(study,"areas"))validateAreas(study.areas);
       if(typeof study.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(study.id)||studyIds.has(study.id))fail("Identificador de estudio inválido o repetido");
       studyIds.add(study.id);
       if(!labels.has(study.location))fail("Ubicación de estudio no publicada");
       before(study.date,end);str(study.title,140);str(study.description,1000);
-      if(study.source_type!=="unity_editor")fail("Tipo de fuente visual no permitido");
+      if(typeof study.source_type!=="string"||!Object.hasOwn(ART_SOURCE_LABELS,study.source_type))fail("Tipo de fuente visual no permitido");
       for(const img of [study.before,study.after]){
         object(img,["path","alt"]);mediaPath(img.path);str(img.alt,250);
       }
       if(study.before.path===study.after.path)fail("Comparativa con imágenes idénticas");
     }
   }
+  if(Object.hasOwn(data,"activity"))validateActivity(data.activity,end);
   object(data.coverage,["catalog_incomplete","plan_history_incomplete"]);
   bool(data.coverage.catalog_incomplete);bool(data.coverage.plan_history_incomplete);
   array(data.notes,12);for(const n of data.notes)str(n,700);

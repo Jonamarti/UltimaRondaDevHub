@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import {readFile,stat} from "node:fs/promises";
 import {test} from "node:test";
-import {validate,publicMediaPaths} from "../schema.mjs";
+import {validate,publicMediaPaths,ART_SOURCE_LABELS,ACTIVITY_AREAS} from "../schema.mjs";
+
+import {summarizeArea,monthlyArea} from "../areas.mjs";
+
+import {collectEvidence,filterEvidence} from "../evidence.mjs";
 
 const fixture=()=>({
   schema:1,status:"approved",as_of:"2000-01-02",
@@ -46,4 +50,87 @@ test("approved art studies include only their two local media paths",()=>{
 test("art studies reject hidden fields, invalid sources, paths and dates",()=>{
   for(const mutate of [s=>s.private_path="private",s=>s.source_type="concept",s=>s.location="Unpublished",s=>s.before.path="https://example.invalid/a.png",s=>s.after.path=s.before.path,s=>s.date="2000-01-03",s=>s.after.source="private"]){const d=fixture(),s=study();mutate(s);d.art_studies=[s];assert.throws(()=>validate(d));}
   const d=fixture();d.art_studies=[study(),study()];assert.throws(()=>validate(d));
+});
+
+test("art provenance is limited to three real Unity capture contexts",()=>{
+  assert.deepEqual(Object.keys(ART_SOURCE_LABELS),["unity_editor","unity_review_build","unity_campaign_build"]);
+  assert.ok(Object.isFrozen(ART_SOURCE_LABELS));
+  for(const type of Object.keys(ART_SOURCE_LABELS)){
+    const d=fixture();d.art_studies=[{...study(),source_type:type}];
+    assert.equal(validate(d).art_studies[0].source_type,type);
+  }
+  for(const type of ["concept","generated","constructor","__proto__","",null,["unity_editor"],{}]){
+    const d=fixture();d.art_studies=[{...study(),source_type:type}];assert.throws(()=>validate(d));
+  }
+});
+
+const activityDay=(date,commits=0)=>({date,commits,
+  areas:Object.fromEntries(Object.keys(ACTIVITY_AREAS).map(k=>[k,k==="models"?commits:0])),
+  unclassified_commits:0,commits_with_unclassified_paths:0,
+  intents:Object.fromEntries(["feature_hint","fix_hint","performance_hint","test_hint","documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified"].map(k=>[k,k==="unspecified"?commits:0]))});
+const activityFixture=()=>({scope:"game_first_parent_commits",timezone:"Europe/Madrid",classification:"path_rules_v1",from:"2000-01-01",through:"2000-01-02",days:[activityDay("2000-01-01",2),activityDay("2000-01-02")]});
+test("approved continuous activity and overlapping areas accepted",()=>{
+  const d=fixture();d.activity=activityFixture();d.activity.days[0].areas.audio=2;assert.equal(validate(d).activity.days.length,2);
+});
+test("activity rejects gaps, raw evidence, invalid counts and unknown methods",()=>{
+  for(const mutate of [
+    a=>a.days.pop(),a=>a.days[1].date=a.days[0].date,a=>a.days[0].commit="private",
+    a=>a.days[0].areas.private=1,a=>a.days[0].areas.models=3,a=>a.days[0].intents.unspecified=1,
+    a=>a.days[0].unclassified_commits=1,a=>a.status="draft_review_required",
+    a=>a.classification="arbitrary",a=>a.through="2000-01-03",a=>a.days[0].commits=-1
+  ]){const d=fixture();d.activity=activityFixture();mutate(d.activity);assert.throws(()=>validate(d));}
+});
+
+test("v2 separates coordination and preserves backwards compatibility",()=>{
+  const d=fixture();d.activity=activityFixture();d.activity.classification="path_rules_v2";
+  for(const day of d.activity.days)day.coordination_only_commits=0;
+  d.activity.days[0].areas.models=0;d.activity.days[0].unclassified_commits=2;d.activity.days[0].coordination_only_commits=2;
+  assert.equal(validate(d).activity.days[0].coordination_only_commits,2);
+  d.activity.days[0].coordination_only_commits=3;assert.throws(()=>validate(d));
+  d.activity.days[0].coordination_only_commits=2;d.activity.days[0].commits_with_unclassified_paths=1;assert.throws(()=>validate(d));
+  d.activity.days[0].commits_with_unclassified_paths=0;delete d.activity.days[1].coordination_only_commits;assert.throws(()=>validate(d));
+  d.activity.classification="path_rules_v1";assert.throws(()=>validate(d));
+});
+
+test("thematic summaries preserve zero days and use the whole period denominator",()=>{
+  const rows=[activityDay("2000-01-30",2),activityDay("2000-01-31"),activityDay("2000-02-01",4),activityDay("2000-02-02",2)];
+  rows[2].areas.models=1;rows[3].areas.models=0;
+  assert.deepEqual(summarizeArea(rows,"models"),{commits:3,total:8,activeDays:2,auditedDays:4,share:3/8});
+  const m=monthlyArea(rows,"models");
+  assert.deepEqual(m.map(x=>[x.month,x.from,x.through,x.commits,x.total,x.activeDays,x.auditedDays]),[
+    ["2000-01","2000-01-30","2000-01-31",2,2,1,2],["2000-02","2000-02-01","2000-02-02",1,6,1,2]]);
+  assert.equal(summarizeArea([rows[1]],"models").share,null);
+  assert.equal(summarizeArea(rows,"audio").share,0);
+  assert.throws(()=>summarizeArea(rows,"private"));
+});
+
+function evidenceFixture(){
+  const d=fixture();
+  Object.assign(d.timeline[0],{id:"synthetic-entry",areas:["narrative"]});
+  d.art_studies=[{...study(),areas:["models","environments"]}];
+  d.plans[0].illustrations=[{id:"test-plan",areas:["environments"],path:"media/test-plan.png",date:"2000-01-02",alt:"Test plan",caption:"Synthetic"}];
+  return d;
+}
+test("explicit evidence metadata preserves media allowlist and selects by date and area",()=>{
+  const d=validate(evidenceFixture()),items=collectEvidence(d);
+  assert.equal(items.length,3);
+  assert.deepEqual(filterEvidence(items,{area:"environments",from:"2000-01-02",through:"2000-01-02"}).map(x=>x.anchor),["evidence-plan-test-plan","evidence-study-test-art"]);
+  assert.deepEqual(filterEvidence(items,{area:"models"}).map(x=>x.anchor),["evidence-study-test-art"]);
+  assert.deepEqual(filterEvidence(items,{area:"narrative"}).map(x=>x.anchor),["evidence-milestone-synthetic-entry"]);
+  assert.equal(filterEvidence(items,{area:"audio"}).length,0);
+  assert.equal(filterEvidence(items,{from:"2000-01-01",through:"2000-01-01"}).length,1);
+  assert.deepEqual(publicMediaPaths(d),["media/test-plan.png","media/test-before.png","media/test-after.png"]);
+  assert.equal(collectEvidence(validate(fixture())).length,0);
+});
+test("reject invalid, duplicate, incomplete or private evidence metadata",()=>{
+  for(const mutate of [
+    d=>d.timeline[0].areas=[],d=>d.timeline[0].areas=["models","models"],
+    d=>d.timeline[0].areas=["private"],d=>d.timeline[0].areas=["constructor"],
+    d=>delete d.timeline[0].id,d=>delete d.timeline[0].areas,
+    d=>d.timeline[0].id="../escape",d=>d.timeline.push({...d.timeline[0]}),
+    d=>d.art_studies[0].areas="models",d=>d.art_studies[0].areas=[null],
+    d=>d.plans[0].illustrations[0].private_path="secret",
+    d=>d.plans[0].illustrations.push({...d.plans[0].illustrations[0]}),
+    d=>delete d.plans[0].illustrations[0].id
+  ]){const d=evidenceFixture();mutate(d);assert.throws(()=>validate(d));}
 });
