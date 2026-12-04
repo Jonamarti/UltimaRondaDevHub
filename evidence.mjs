@@ -1,11 +1,11 @@
 // Explicit editorial associations only. Do not infer area or commit identity
 // from a title, media filename, date, or location.
-import {ACTIVITY_AREAS,ART_SOURCE_LABELS} from "./schema.mjs";
+import {ACTIVITY_AREAS,ART_SOURCE_LABELS,VIDEO_SOURCE_LABELS} from "./schema.mjs";
 
 const dateFmt=new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 const dateLabel=d=>dateFmt.format(new Date(d+"T00:00:00Z"));
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-const kindLabels=Object.freeze({milestone:"Hito",study:"Comparativa",plan:"Plano"});
+const kindLabels=Object.freeze({milestone:"Hito",study:"Comparativa",plan:"Plano",video:"Vídeo"});
 export function evidenceAnchor(kind,id){
   return "evidence-"+kind+"-"+id;
 }
@@ -17,6 +17,7 @@ export function collectEvidence(data){
   };
   for(const entry of data.timeline)add("milestone",entry,entry.title,"");
   for(const study of data.art_studies??[])add("study",study,study.title,study.location+" · "+ART_SOURCE_LABELS[study.source_type]);
+  for(const video of data.video_studies??[])add("video",video,video.title,[video.location,VIDEO_SOURCE_LABELS[video.source_type]].filter(Boolean).join(" · "));
   for(const plan of data.plans)for(const illustration of plan.illustrations??[])add("plan",illustration,"Comparativa de plano: "+plan.label,"Esquema de diseño");
   return records.sort((a,b)=>b.date.localeCompare(a.date)||a.anchor.localeCompare(b.anchor));
 }

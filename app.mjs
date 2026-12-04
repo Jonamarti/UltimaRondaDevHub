@@ -2,6 +2,7 @@ import {validate,ART_SOURCE_LABELS} from "./schema.mjs";
 import {renderActivity} from "./activity.mjs";
 import {renderAreas} from "./areas.mjs";
 import {collectEvidence,evidenceAnchor,renderAreaTags} from "./evidence.mjs";
+import {renderVideos} from "./videos.mjs";
 const $=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat("es-ES");
 const dateFmt=new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
@@ -14,6 +15,7 @@ function showEmpty(error=false){
   state(error?"No se han podido cargar datos validados.":"Portal en preparación · todavía no hay una edición publicada.");
   empty("plans","Los planos y comparativas aparecerán aquí cuando se aprueben para su publicación.");
   empty("art-studies","Las comparativas artísticas aparecerán aquí cuando se aprueben para su publicación.");
+  empty("video-studies","Los vídeos históricos aparecerán aquí tras su aprobación editorial.");
   empty("activity-view","La actividad histórica aparecerá cuando se apruebe una edición con datos auditados.");
   empty("areas-view","Las vistas temáticas estarán disponibles cuando se apruebe un histórico de actividad.");
   empty("metrics","Aún no se han publicado estadísticas de producción. No se muestran valores ficticios.");
@@ -88,6 +90,7 @@ function show(data){
   if(data.activity)renderAreas($("areas-view"),data,evidence);else empty("areas-view","Las vistas temáticas estarán disponibles cuando se apruebe un histórico de actividad.");
   if(data.plans.length)$("plans").replaceChildren(...data.plans.map(plan));else empty("plans","No hay instalaciones publicadas en esta edición.");
   if(data.art_studies?.length)$("art-studies").replaceChildren(...[...data.art_studies].sort((a,b)=>b.date.localeCompare(a.date)).map(artStudy));else empty("art-studies","No hay comparativas artísticas publicadas en esta edición.");
+  renderVideos($("video-studies"),data.video_studies??[]);
   if(data.metrics.length)$("metrics").replaceChildren(...data.metrics.map(metric));else empty("metrics","No hay estadísticas publicadas en esta edición.");
   if(data.timeline.length)$("timeline").replaceChildren(...[...data.timeline].sort((a,b)=>b.date.localeCompare(a.date)).map(entry));else empty("timeline","No hay hitos publicados en esta edición.");
   $("notes").replaceChildren(...data.notes.map(n=>el("p","",n)));

@@ -34,6 +34,12 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
+      - name: Ensure synthetic video test encoder
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Test responsive portal
         run: |
           python -m http.server 8080 --bind 127.0.0.1 --directory dist > /tmp/devhub-http.log 2>&1 &
