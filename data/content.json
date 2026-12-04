@@ -968,6 +968,102 @@
         "path": "media/arte/2026-12-01-dojo-luces-tatami-despues.jpg",
         "alt": "Mismo encuadre con luminarias sujetas por tirantes y la galería iluminada de forma más cálida."
       }
+    },
+    {
+      "id": "aparcamiento-rampa-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: rampa de acceso",
+      "description": "Primera pasada de arte del aparcamiento subterráneo. La rampa de entrada estaba prácticamente a oscuras; ahora tiene luminarias en el techo, muros con material y barreras con franjas rojas y blancas.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-rampa-antes.jpg",
+        "alt": "Rampa de acceso casi negra con una barrera roja lisa y un poste amarillo."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-rampa-despues.jpg",
+        "alt": "Mismo encuadre con luminarias en el techo, muros iluminados y barreras con franjas rojas y blancas."
+      }
+    },
+    {
+      "id": "aparcamiento-garita-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: garita",
+      "description": "Interior de la garita del aparcamiento. Se añadió señalización sobre la puerta, el monitor del mostrador pasó a ser un equipo de época y se ajustó la luz de los fluorescentes.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-garita-antes.jpg",
+        "alt": "Garita con mostrador azul, silla de oficina y monitor plano junto a una puerta abierta."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-garita-despues.jpg",
+        "alt": "Mismo encuadre con un monitor de tubo en el mostrador y un cartel sobre la puerta."
+      }
+    },
+    {
+      "id": "aparcamiento-plazas-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: zona de plazas",
+      "description": "Vista general de la planta. Los pilares pasan del blanco a un acabado gris con banda roja y rótulo de plaza, y la iluminación se reparte de forma más uniforme en lugar de concentrarse en el techo.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-plazas-antes.jpg",
+        "alt": "Planta de aparcamiento oscura con pilares blancos y un coche azul a media distancia."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-plazas-despues.jpg",
+        "alt": "Mismo encuadre con pilares grises señalizados, luminarias colgantes y la planta iluminada de forma uniforme."
+      }
+    },
+    {
+      "id": "aparcamiento-furgoneta-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: furgoneta",
+      "description": "La furgoneta provisional, de bloques y color plano, se sustituyó por un modelo con detalle. Los pilares cercanos llevan ya el rótulo de plaza y protecciones en las esquinas.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-furgoneta-antes.jpg",
+        "alt": "Furgoneta azul hecha de bloques simples entre pilares blancos."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-furgoneta-despues.jpg",
+        "alt": "Mismo encuadre con una furgoneta blanca detallada, luminarias colgantes y un pilar rotulado A05."
+      }
+    },
+    {
+      "id": "aparcamiento-acceso-peatonal-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: acceso peatonal",
+      "description": "Acceso a los ascensores y la escalera. Se añadió un rótulo bilingüe de planta, un paso de cebra y marcas amarillas en el suelo para guiar al jugador hacia la salida peatonal.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-acceso-peatonal-antes.jpg",
+        "alt": "Vestíbulo de ascensores y escalera al fondo de la planta, sin señalización."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-acceso-peatonal-despues.jpg",
+        "alt": "Mismo encuadre con un rótulo verde de planta P-1, paso de cebra y marcas amarillas en el suelo."
+      }
+    },
+    {
+      "id": "aparcamiento-parking-este-20261122",
+      "location": "Centro comercial",
+      "date": "2026-11-22",
+      "title": "Aparcamiento: ala este",
+      "description": "Ala este de la planta. Además del cambio de acabado en los pilares, cada uno lleva el código de su plaza para que el jugador pueda orientarse en un espacio repetitivo.",
+      "source_type": "unity_editor",
+      "before": {
+        "path": "media/arte/2026-11-22-aparcamiento-parking-este-antes.jpg",
+        "alt": "Fila de pilares blancos con banda roja en una planta oscura."
+      },
+      "after": {
+        "path": "media/arte/2026-11-22-aparcamiento-parking-este-despues.jpg",
+        "alt": "Mismo encuadre con pilares grises, uno de ellos rotulado C12, y luminarias colgantes."
+      }
     }
   ]
 }
