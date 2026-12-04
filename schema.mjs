@@ -37,6 +37,18 @@ export const ACTIVITY_AREAS=Object.freeze({
   narrative:"Narrativa",audio:"Audio",gameplay:"Jugabilidad",
   interface:"Interfaz",technical:"Calidad técnica"
 });
+function validateAreas(value){
+  array(value,Object.keys(ACTIVITY_AREAS).length);
+  if(!value.length||new Set(value).size!==value.length||
+     value.some(k=>typeof k!=="string"||!Object.hasOwn(ACTIVITY_AREAS,k)))fail("Áreas editoriales inválidas");
+}
+function taggedIdentity(value,ids){
+  const hasId=Object.hasOwn(value,"id"),hasAreas=Object.hasOwn(value,"areas");
+  if(hasId!==hasAreas)fail("La evidencia etiquetada necesita un identificador y áreas");
+  if(!hasId)return;
+  if(typeof value.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(value.id)||ids.has(value.id))fail("Identificador de evidencia inválido o repetido");
+  ids.add(value.id);validateAreas(value.areas);
+}
 const ACTIVITY_INTENTS=["feature_hint","fix_hint","performance_hint","test_hint",
   "documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified"];
 function validateActivity(a,end){
@@ -89,11 +101,11 @@ export function validate(data){
     }
     if(last!==end||m.history.at(-1).value!==m.value)fail("Serie no coincide con cierre");
   }
-  array(data.timeline,500);
+  array(data.timeline,500);const timelineIds=new Set();
   for(const e of data.timeline){
-    object(e,["date","title","description"]);before(e.date,end);str(e.title,140);str(e.description,1500);
+    object(e,["date","title","description"],["id","areas"]);before(e.date,end);str(e.title,140);str(e.description,1500);taggedIdentity(e,timelineIds);
   }
-  array(data.plans,30);const labels=new Set();
+  array(data.plans,30);const labels=new Set(),illustrationIds=new Set();
   for(const p of data.plans){
     object(p,["label","first_documented","last_revision","version_events","room_rectangle_change_events"],["illustrations"]);
     str(p.label,100);if(labels.has(p.label))fail("Ubicación repetida");labels.add(p.label);
@@ -104,14 +116,15 @@ export function validate(data){
     if(Object.hasOwn(p,"illustrations")){
       array(p.illustrations,24);
       for(const img of p.illustrations){
-        object(img,["path","alt","caption","date"]);mediaPath(img.path);str(img.alt,250);str(img.caption,350);before(img.date,end);
+        object(img,["path","alt","caption","date"],["id","areas"]);mediaPath(img.path);str(img.alt,250);str(img.caption,350);before(img.date,end);taggedIdentity(img,illustrationIds);
       }
     }
   }
   if(Object.hasOwn(data,"art_studies")){
     array(data.art_studies,50);const studyIds=new Set();
     for(const study of data.art_studies){
-      object(study,["id","location","date","title","description","source_type","before","after"]);
+      object(study,["id","location","date","title","description","source_type","before","after"],["areas"]);
+      if(Object.hasOwn(study,"areas"))validateAreas(study.areas);
       if(typeof study.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(study.id)||studyIds.has(study.id))fail("Identificador de estudio inválido o repetido");
       studyIds.add(study.id);
       if(!labels.has(study.location))fail("Ubicación de estudio no publicada");

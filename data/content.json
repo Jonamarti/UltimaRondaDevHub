@@ -734,7 +734,12 @@
     {
       "date": "2026-10-18",
       "title": "Primeros recursos de ambientación",
-      "description": "El primer prototipo incorporó modelos y materiales externos con licencia CC0 documentada."
+      "description": "El primer prototipo incorporó modelos y materiales externos con licencia CC0 documentada.",
+      "id": "recursos-ambientacion-20261018",
+      "areas": [
+        "models",
+        "environments"
+      ]
     },
     {
       "date": "2026-10-20",
@@ -744,27 +749,49 @@
     {
       "date": "2026-10-24",
       "title": "Materiales del centro comercial",
-      "description": "Una nueva tanda de materiales PBR mejoró el acabado de los espacios interiores."
+      "description": "Una nueva tanda de materiales PBR mejoró el acabado de los espacios interiores.",
+      "id": "materiales-centro-comercial-20261024",
+      "areas": [
+        "environments"
+      ]
     },
     {
       "date": "2026-10-29",
       "title": "Pruebas de mobiliario de época",
-      "description": "Primeras pruebas de mobiliario propio y recursos externos en un entorno de revisión."
+      "description": "Primeras pruebas de mobiliario propio y recursos externos en un entorno de revisión.",
+      "id": "mobiliario-epoca-20261029",
+      "areas": [
+        "models",
+        "environments"
+      ]
     },
     {
       "date": "2026-11-03",
       "title": "Producción de mobiliario original",
-      "description": "Una primera tanda de modelos originales y materiales procedurales amplió el repertorio de atrezo."
+      "description": "Una primera tanda de modelos originales y materiales procedurales amplió el repertorio de atrezo.",
+      "id": "mobiliario-original-20261103",
+      "areas": [
+        "models",
+        "environments"
+      ]
     },
     {
       "date": "2026-11-21",
       "title": "Estudio visual de exteriores",
-      "description": "Una nueva revisión de edificios, calles y vegetación en una escena de prueba."
+      "description": "Una nueva revisión de edificios, calles y vegetación en una escena de prueba.",
+      "id": "estudio-exteriores-20261121",
+      "areas": [
+        "environments"
+      ]
     },
     {
       "date": "2026-11-24",
       "title": "Evolución del bosque",
-      "description": "Se ensayaron mejoras de relieve, vegetación y ambientación exterior."
+      "description": "Se ensayaron mejoras de relieve, vegetación y ambientación exterior.",
+      "id": "evolucion-bosque-20261124",
+      "areas": [
+        "environments"
+      ]
     }
   ],
   "plans": [
@@ -779,7 +806,11 @@
           "path": "media/centro-comercial-planta-baja.png",
           "alt": "Comparativa esquemática de la planta baja del centro comercial: primera versión a la izquierda, última revisión a la derecha.",
           "caption": "Planta baja. Izquierda: 18/10/2026; derecha: 29/10/2026. Gris: geometría coincidente; ocre: anterior sin coincidencia exacta; verde: posterior sin coincidencia exacta. Esquema de diseño.",
-          "date": "2026-10-29"
+          "date": "2026-10-29",
+          "id": "centro-comercial-planta-baja-20261029",
+          "areas": [
+            "environments"
+          ]
         }
       ]
     },
@@ -794,7 +825,11 @@
           "path": "media/dojo-planta-1.png",
           "alt": "Comparativa esquemática de la primera planta del dojo: primera versión a la izquierda, última revisión a la derecha.",
           "caption": "Primera planta. Izquierda: 20/10/2026; derecha: 29/10/2026. En verde, los espacios sin coincidencia exacta en la versión anterior. Esquema de diseño.",
-          "date": "2026-10-29"
+          "date": "2026-10-29",
+          "id": "dojo-planta-1-20261029",
+          "areas": [
+            "environments"
+          ]
         }
       ]
     }
@@ -823,7 +858,10 @@
       "after": {
         "path": "media/arte/2026-10-24-vestuario-despues.png",
         "alt": "Mismo encuadre con baldosas cerámicas en suelo y paredes y textura de madera en el banco."
-      }
+      },
+      "areas": [
+        "environments"
+      ]
     },
     {
       "id": "oficina-atrezo-20261024",
@@ -839,7 +877,11 @@
       "after": {
         "path": "media/arte/2026-10-24-oficina-despues.png",
         "alt": "Mismo encuadre con silla de oficina detallada, accesorios y objetos sobre el escritorio."
-      }
+      },
+      "areas": [
+        "models",
+        "environments"
+      ]
     }
   ],
   "activity": {

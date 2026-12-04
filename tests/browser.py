@@ -8,7 +8,7 @@ FIXTURE={
     "metrics":[{"id":"external_models","label":"Modelos externos documentados","value":2,
                 "history":[{"date":"2000-01-01","value":1,"incomplete":False},
                            {"date":"2000-01-02","value":2,"incomplete":False}]}],
-    "timeline":[{"date":"2000-01-01","title":"Entrada sintética","description":"No es un dato de producción."}],
+    "timeline":[{"id":"synthetic-entry","areas":["narrative"],"date":"2000-01-01","title":"Entrada sintética","description":"No es un dato de producción."}],
     "plans":[{"label":"Instalación sintética","first_documented":"2000-01-01","last_revision":"2000-01-02",
               "version_events":2,"room_rectangle_change_events":1}],
     "coverage":{"catalog_incomplete":False,"plan_history_incomplete":False},"notes":["Solo prueba sintética."]
@@ -27,6 +27,8 @@ FIXTURE["art_studies"]=[
      "after":{"path":"media/synthetic-after.png","alt":"Después sintético"}}
     for i,source in enumerate(SOURCE_LABELS)
 ]
+FIXTURE["art_studies"][0]["areas"]=["models","environments"]
+FIXTURE["art_studies"][1]["areas"]=["animations"]
 # One pixel PNG served by Playwright; fixtures cannot leak into dist.
 import base64
 PIXEL=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=")
@@ -73,6 +75,25 @@ with sync_playwright() as pw:
             assert page.locator(".activity-compare-table tbody tr").count()==8
             assert "Sin cobertura auditada" in page.locator(".activity-legend").inner_text()
             page.locator("#activity-compare").select_option("none")
+            # All annotated, in-range public evidence links must resolve to original elements.
+            evidence=[(e["date"],"milestone",e["id"],e["areas"]) for e in edition["timeline"] if e.get("areas")]
+            evidence += [(e["date"],"study",e["id"],e["areas"]) for e in studies if e.get("areas")]
+            evidence += [(e["date"],"plan",e["id"],e["areas"]) for p in edition["plans"] for e in p.get("illustrations",[]) if e.get("areas")]
+            covered=[e for e in evidence if edition["activity"]["from"]<=e[0]<=edition["activity"]["through"]]
+            assert page.locator("#activity-detail .evidence-link-row").count()==len(covered)
+            for _,kind,ident,_ in covered:
+                assert page.locator(f'#activity-detail a[href="#evidence-{kind}-{ident}"]').count()==1
+                assert page.locator(f"#evidence-{kind}-{ident}").count()==1
+            if covered:
+                day,kind,ident,_=covered[0]
+                page.locator("#activity-month").select_option(day[:7])
+                button=page.locator(f'button[data-date="{day}"]')
+                assert int(button.get_attribute("data-evidence"))==sum(e[0]==day for e in covered)
+                button.click()
+                assert page.locator("#activity-detail .evidence-link-row").count()==sum(e[0]==day for e in covered)
+                page.locator(f'#activity-detail a[href="#evidence-{kind}-{ident}"]').click()
+                assert page.evaluate("window.location.hash")==f"#evidence-{kind}-{ident}"
+            page.locator("#activity-range").select_option("all")
         if edition.get("activity"):
             assert page.locator("#areas-view .area-link").count()==8
             for key in AREA_KEYS:
@@ -97,7 +118,7 @@ with sync_playwright() as pw:
         page.route("**/data/content.json",lambda route:route.fulfill(json=FIXTURE))
         page.reload()
         page.get_by_text("Instalación sintética",exact=True).wait_for()
-        assert page.get_by_text("Entrada sintética",exact=True).count()==1
+        assert page.locator("#timeline").get_by_text("Entrada sintética",exact=True).count()==1
         assert page.locator(".metric-value").inner_text()=="2"
         assert page.locator("#art-studies .art-study").count()==3
         for i,label in enumerate(SOURCE_LABELS.values()):
@@ -139,6 +160,18 @@ with sync_playwright() as pw:
         page.locator("#actividad").screenshot(path=f"qa/{name}-activity-comparison.png")
         page.locator("#activity-compare").select_option("none")
         assert page.locator(".activity-compare-table").count()==0
+        # Evidence dates remain independent of activity: January 2 has zero commits.
+        page.locator("#activity-area").select_option("models")
+        day=page.locator('button[data-date="2000-01-02"]')
+        assert day.get_attribute("data-evidence")=="1"
+        assert day.locator("strong").inner_text()=="0"
+        day.click()
+        assert page.locator("#activity-detail .evidence-link-row").count()==1
+        assert page.locator('#activity-detail a[href="#evidence-study-unity-editor"]').count()==1
+        page.locator("#activity-area").select_option("audio")
+        assert day.get_attribute("data-evidence")=="0"
+        assert page.locator("#activity-detail .evidence-link-row").count()==0
+        page.get_by_role("button",name="Volver al periodo").click()
         # Thematic navigation, direct anchors, zero counts and monthly filter.
         assert page.locator("#areas-view .area-link").count()==8
         page.locator('#areas-view a[href="#area-audio"]').click()
@@ -158,6 +191,12 @@ with sync_playwright() as pw:
         model_panel.wait_for(state="visible")
         assert model_panel.locator(".area-stat strong").first.inner_text()=="2"
         assert model_panel.locator(".area-evidence-summary strong").inner_text()=="2"
+        assert model_panel.locator(".evidence-link-row").count()==1
+        model_panel.locator('a[href="#evidence-study-unity-editor"]').click()
+        assert page.evaluate("window.location.hash")=="#evidence-study-unity-editor"
+        assert page.locator("#evidence-study-unity-editor").count()==1
+        page.locator('#evidence-study-unity-editor .evidence-tag[href="#area-models"]').click()
+        model_panel.wait_for(state="visible")
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.locator("#actividad").screenshot(path=f"qa/{name}-activity.png")
         page.screenshot(path=f"qa/{name}-synthetic.png",full_page=True)

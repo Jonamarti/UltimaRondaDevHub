@@ -1,4 +1,5 @@
 import {ACTIVITY_AREAS} from "./schema.mjs";
+import {renderEvidenceList} from "./evidence.mjs";
 const keys=Object.keys(ACTIVITY_AREAS);
 const fmt=new Intl.NumberFormat("es-ES");
 const pct=new Intl.NumberFormat("es-ES",{style:"percent",maximumFractionDigits:1});
@@ -56,7 +57,7 @@ function related(key,data){
   if((key==="models"||key==="environments")&&data.art_studies?.length)add("#arte","Ver galería general de comparativas");
   if(data.timeline.length)add("#devlog","Consultar diario general");
   if(links.childElementCount)node.append(links);
-  node.append(el("p","muted","Las comparativas y los hitos todavía no tienen etiquetas temáticas aprobadas. Los enlaces llevan a las secciones generales; no atribuyen cada evidencia a esta área."));
+  node.append(el("p","muted","Los enlaces anteriores llevan a las secciones generales. Las evidencias relacionadas específicamente con esta área se muestran en el periodo seleccionado."));
   return node;
 }
 function dailyTable(days,key){
@@ -75,7 +76,7 @@ function dailyTable(days,key){
   }
   table.append(body);wrap.append(table);detail.append(wrap);return detail;
 }
-function panel(key,data){
+function panel(key,data,evidence){
   const activity=data.activity,days=activity.days,months=monthlyArea(days,key);
   const node=el("article","card area-panel");node.id="area-"+key;node.hidden=true;
   const header=el("div","area-panel-header"),title=el("div");
@@ -103,7 +104,8 @@ function panel(key,data){
                  stat("Días con actividad del área",fmt.format(s.activeDays)+" / "+fmt.format(s.auditedDays)),
                  stat("Proporción de commits",s.share===null?"—":pct.format(s.share)));
     const period=el("p","muted",dateLabel(visible[0].date)+" – "+dateLabel(visible.at(-1).date)+" · "+fmt.format(s.total)+" commits totales en el periodo.");
-    detail.replaceChildren(stats,period,dailyTable(visible,key));
+    const bounds=select.value==="all"?{area:key}:{area:key,from:visible[0].date,through:visible.at(-1).date};
+    detail.replaceChildren(stats,period,dailyTable(visible,key),renderEvidenceList(evidence,bounds));
   }
   select.addEventListener("change",draw);
   draw();
@@ -111,13 +113,13 @@ function panel(key,data){
               el("p","muted","Los meses inicial y final pueden estar auditados solo parcialmente. Las barras indican recuentos, no ritmo de trabajo ni porcentaje de finalización."),related(key,data));
   return node;
 }
-export function renderAreas(root,data){
+export function renderAreas(root,data,evidence=[]){
   const nav=el("nav","area-nav");nav.setAttribute("aria-label","Disciplinas de desarrollo");
   const links=new Map(),panels=new Map();
   for(const k of keys){
     const a=el("a","area-link");a.href="#area-"+k;
     a.append(el("span","area-name",ACTIVITY_AREAS[k]),el("strong","",fmt.format(summarizeArea(data.activity.days,k).commits)),el("span","muted","commits relacionados"));
-    links.set(k,a);nav.append(a);panels.set(k,panel(k,data));
+    links.set(k,a);nav.append(a);panels.set(k,panel(k,data,evidence));
   }
   root.replaceChildren(nav,...panels.values(),el("p","muted","Clasificación automática y no exclusiva del historial principal. Los commits pueden pertenecer a varias áreas; no sumar los recuentos como si fueran entregas únicas."));
   function activate(key){
