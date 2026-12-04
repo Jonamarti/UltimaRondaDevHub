@@ -3,6 +3,8 @@ import {readFile,stat} from "node:fs/promises";
 import {test} from "node:test";
 import {validate,publicMediaPaths,ART_SOURCE_LABELS,ACTIVITY_AREAS} from "../schema.mjs";
 
+import {summarizeArea,monthlyArea} from "../areas.mjs";
+
 const fixture=()=>({
   schema:1,status:"approved",as_of:"2000-01-02",
   metrics:[{id:"external_models",label:"Modelos externos documentados",value:2,
@@ -86,4 +88,16 @@ test("v2 separates coordination and preserves backwards compatibility",()=>{
   d.activity.days[0].coordination_only_commits=2;d.activity.days[0].commits_with_unclassified_paths=1;assert.throws(()=>validate(d));
   d.activity.days[0].commits_with_unclassified_paths=0;delete d.activity.days[1].coordination_only_commits;assert.throws(()=>validate(d));
   d.activity.classification="path_rules_v1";assert.throws(()=>validate(d));
+});
+
+test("thematic summaries preserve zero days and use the whole period denominator",()=>{
+  const rows=[activityDay("2000-01-30",2),activityDay("2000-01-31"),activityDay("2000-02-01",4),activityDay("2000-02-02",2)];
+  rows[2].areas.models=1;rows[3].areas.models=0;
+  assert.deepEqual(summarizeArea(rows,"models"),{commits:3,total:8,activeDays:2,auditedDays:4,share:3/8});
+  const m=monthlyArea(rows,"models");
+  assert.deepEqual(m.map(x=>[x.month,x.from,x.through,x.commits,x.total,x.activeDays,x.auditedDays]),[
+    ["2000-01","2000-01-30","2000-01-31",2,2,1,2],["2000-02","2000-02-01","2000-02-02",1,6,1,2]]);
+  assert.equal(summarizeArea([rows[1]],"models").share,null);
+  assert.equal(summarizeArea(rows,"audio").share,0);
+  assert.throws(()=>summarizeArea(rows,"private"));
 });

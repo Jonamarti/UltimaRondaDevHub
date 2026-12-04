@@ -73,6 +73,23 @@ with sync_playwright() as pw:
             assert page.locator(".activity-compare-table tbody tr").count()==8
             assert "Sin cobertura auditada" in page.locator(".activity-legend").inner_text()
             page.locator("#activity-compare").select_option("none")
+        if edition.get("activity"):
+            assert page.locator("#areas-view .area-link").count()==8
+            for key in AREA_KEYS:
+                link=page.locator(f'#areas-view a[href="#area-{key}"]')
+                assert int(link.locator("strong").inner_text().replace(".",""))==sum(d["areas"][key] for d in edition["activity"]["days"])
+            page.locator('#areas-view a[href="#area-animations"]').click()
+            panel=page.locator("#area-animations")
+            panel.wait_for(state="visible")
+            assert "AnimSpec" in panel.inner_text()
+            assert panel.locator(".area-stat strong").first.inner_text()==str(sum(d["areas"]["animations"] for d in edition["activity"]["days"]))
+            latest_month=edition["activity"]["through"][:7]
+            panel.locator("select").select_option(latest_month)
+            assert int(panel.locator(".area-stat strong").first.inner_text().replace(".",""))==sum(d["areas"]["animations"] for d in edition["activity"]["days"] if d["date"].startswith(latest_month))
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.locator("#areas").screenshot(path=f"qa/{name}-areas.png")
+            page.locator('#areas-view a[href="#area-models"]').click()
+            page.locator("#area-models").wait_for(state="visible")
         page.screenshot(path=f"qa/{name}-edition.png",full_page=True)
         if studies:
             page.locator("#arte").screenshot(path=f"qa/{name}-art-studies.png")
@@ -86,7 +103,7 @@ with sync_playwright() as pw:
         for i,label in enumerate(SOURCE_LABELS.values()):
             assert label in page.locator("#art-studies .art-study").nth(i).locator(".muted").inner_text()
         page.get_by_text("Consultar serie diaria",exact=True).click()
-        assert page.locator(".history-table tbody tr").count()==2
+        assert page.locator("#metrics .history-table tbody tr").count()==2
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert page.locator("#activity-detail .activity-summary strong").first.inner_text()=="2"
         page.locator('button[data-date="2000-01-02"]').click()
@@ -122,6 +139,26 @@ with sync_playwright() as pw:
         page.locator("#actividad").screenshot(path=f"qa/{name}-activity-comparison.png")
         page.locator("#activity-compare").select_option("none")
         assert page.locator(".activity-compare-table").count()==0
+        # Thematic navigation, direct anchors, zero counts and monthly filter.
+        assert page.locator("#areas-view .area-link").count()==8
+        page.locator('#areas-view a[href="#area-audio"]').click()
+        audio_panel=page.locator("#area-audio")
+        audio_panel.wait_for(state="visible")
+        assert audio_panel.locator(".area-stat strong").first.inner_text()=="0"
+        assert page.locator('#areas-view a[href="#area-audio"]').get_attribute("aria-current")=="true"
+        assert page.locator(".area-panel:visible").count()==1
+        audio_panel.locator("select").select_option("2000-01")
+        audio_panel.get_by_text("Consultar actividad diaria",exact=True).click()
+        assert audio_panel.locator("tbody tr").count()==2
+        assert audio_panel.locator('tr[data-date="2000-01-02"] td').nth(1).inner_text()=="0"
+        page.reload()
+        page.locator("#area-audio").wait_for(state="visible")
+        page.locator('#areas-view a[href="#area-models"]').click()
+        model_panel=page.locator("#area-models")
+        model_panel.wait_for(state="visible")
+        assert model_panel.locator(".area-stat strong").first.inner_text()=="2"
+        assert model_panel.locator(".area-evidence-summary strong").inner_text()=="2"
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.locator("#actividad").screenshot(path=f"qa/{name}-activity.png")
         page.screenshot(path=f"qa/{name}-synthetic.png",full_page=True)
         page.unroute("**/data/content.json")
