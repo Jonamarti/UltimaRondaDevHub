@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile,stat} from "node:fs/promises";
 import {test} from "node:test";
-import {validate,publicMediaPaths,ART_SOURCE_LABELS,ACTIVITY_AREAS} from "../schema.mjs";
+import {validate,publicMediaPaths,ART_SOURCE_LABELS,ACTIVITY_AREAS,VIDEO_SOURCE_LABELS,MAX_VIDEO_BYTES,MAX_EDITION_VIDEO_BYTES,MAX_CAPTION_BYTES} from "../schema.mjs";
 
 import {summarizeArea,monthlyArea} from "../areas.mjs";
 
@@ -133,4 +133,42 @@ test("reject invalid, duplicate, incomplete or private evidence metadata",()=>{
     d=>d.plans[0].illustrations.push({...d.plans[0].illustrations[0]}),
     d=>delete d.plans[0].illustrations[0].id
   ]){const d=evidenceFixture();mutate(d);assert.throws(()=>validate(d));}
+});
+
+const videoClip=(role,path)=>({role,path,poster:"media/test-poster.png",description:"Descripción sintética",audio:"silent"});
+const videoFixture=()=>{
+  const d=fixture();
+  d.video_studies=[{id:"synthetic-video",date:"2000-01-02",title:"Vídeo de prueba",description:"Solo prueba",source_type:"animspec_review",areas:["animations"],clips:[videoClip("review","media/video/test-review.webm")]}];
+  return d;
+};
+test("local video review and pair preserve a strict media allowlist",()=>{
+  const d=videoFixture();
+  const review=d.video_studies[0];
+  const before=videoClip("before","media/video/test-before.mp4");
+  const after={...videoClip("after","media/video/test-after.webm"),audio:"speech",captions:{path:"media/video/test-after.vtt",language:"es"}};
+  d.video_studies.push({...review,id:"test-pair",source_type:"unity_review_build",location:"Ubicación de prueba",clips:[before,after]});
+  assert.equal(validate(d).video_studies.length,2);
+  assert.deepEqual(publicMediaPaths(d),["media/video/test-review.webm","media/test-poster.png","media/video/test-before.mp4","media/video/test-after.webm","media/video/test-after.vtt"]);
+  assert.deepEqual(filterEvidence(collectEvidence(d),{area:"animations",from:"2000-01-02",through:"2000-01-02"}).map(x=>x.anchor),["evidence-video-synthetic-video","evidence-video-test-pair"]);
+  assert.ok(Object.isFrozen(VIDEO_SOURCE_LABELS));
+  assert.equal(MAX_VIDEO_BYTES,25*1024*1024);assert.equal(MAX_EDITION_VIDEO_BYTES,150*1024*1024);assert.equal(MAX_CAPTION_BYTES,256*1024);
+});
+test("reject unapproved, remote, malformed, duplicate or uncaptioned video evidence",()=>{
+  for(const mutate of [
+    d=>d.status="draft_review_required",d=>d.video_studies[0].source_type="generated",
+    d=>d.video_studies[0].source_type="constructor",d=>d.video_studies[0].areas=[],
+    d=>d.video_studies[0].location="Private location",d=>d.video_studies[0].date="2000-01-03",
+    d=>d.video_studies[0].clips[0].path="https://example.invalid/a.mp4",
+    d=>d.video_studies[0].clips[0].path="media/video/../a.webm",
+    d=>d.video_studies[0].clips[0].path="media/video/a.mov",
+    d=>d.video_studies[0].clips[0].path="media/a.mp4",
+    d=>d.video_studies[0].clips[0].poster="media/video/a.mp4",
+    d=>d.video_studies[0].clips[0].audio="speech",d=>d.video_studies[0].clips[0].role="after",
+    d=>d.video_studies[0].clips=[],d=>d.video_studies[0].clips=[videoClip("after","media/video/a.mp4"),videoClip("before","media/video/b.mp4")],
+    d=>d.video_studies[0].clips=[videoClip("before","media/video/a.mp4"),videoClip("after","media/video/a.mp4")],
+    d=>d.video_studies.push({...d.video_studies[0]}),
+    d=>d.video_studies[0].clips[0].captions={path:"media/video/a.srt",language:"es"},
+    d=>d.video_studies[0].clips[0].captions={path:"media/video/a.vtt",language:"constructor"},
+    d=>d.video_studies[0].clips[0].private_source="private"
+  ]){const d=videoFixture();mutate(d);assert.throws(()=>validate(d));}
 });

@@ -1,4 +1,7 @@
 import json
+import copy
+import subprocess
+import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -41,6 +44,31 @@ def activity_day(day,count):
             "intents":{k:count if k=="unspecified" else 0 for k in INTENT_KEYS}}
 FIXTURE["activity"]={"scope":"game_first_parent_commits","timezone":"Europe/Madrid","classification":"path_rules_v2",
                      "from":"2000-01-01","through":"2000-01-02","days":[activity_day("2000-01-01",2),activity_day("2000-01-02",0)]}
+# A genuine, tiny synthetic WebM. It is not a game asset and never enters dist.
+with tempfile.TemporaryDirectory() as temp:
+    synthetic=Path(temp)/"synthetic.webm"
+    subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i","color=c=black:s=64x64:r=10","-t","1","-c:v","libvpx","-an","-y",str(synthetic)],check=True)
+    VIDEO=synthetic.read_bytes()
+VIDEO_FIXTURE=copy.deepcopy(FIXTURE)
+def video_clip(role,name):
+    return {"role":role,"path":f"media/video/synthetic-{name}.webm","poster":"media/synthetic-before.png",
+            "description":"Descripción sintética.","audio":"silent"}
+VIDEO_FIXTURE["video_studies"]=[
+    {"id":"synthetic-review","date":"2000-01-02","title":"Revisión animada sintética",
+     "description":"Grabación de prueba sin material de producción.","source_type":"animspec_review","areas":["animations"],
+     "clips":[video_clip("review","review")]},
+    {"id":"synthetic-pair","date":"2000-01-02","title":"Comparativa animada sintética",
+     "description":"Dos clips de prueba.","source_type":"unity_review_build","areas":["environments"],"location":"Instalación sintética",
+     "clips":[video_clip("before","before"),{**video_clip("after","after"),"captions":{"path":"media/video/synthetic-captions.vtt","language":"es"}}]}
+]
+def check_playback(video):
+    # Exercise genuine browser decoding, not just DOM presence.
+    assert video.evaluate("""async v => {
+      v.muted=true;
+      await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Video playback timeout')),10000))]);
+      v.pause();
+      return v.videoWidth>0 && v.videoHeight>0 && v.readyState>=2 && !v.error;
+    }""")
 Path("qa").mkdir(exist_ok=True)
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
@@ -68,6 +96,12 @@ with sync_playwright() as pw:
             img.evaluate("img => img.decode()")
             assert img.evaluate("img => img.naturalWidth > 0 && img.naturalHeight > 0")
             assert img.locator("..").get_attribute("href")==img.get_attribute("src")
+        published_clips=[c for s in edition.get("video_studies",[]) for c in s["clips"]]
+        assert page.locator("#video-studies video").count()==len(published_clips)
+        for video in page.locator("#video-studies video").all():
+            assert video.get_attribute("preload")=="none"
+            assert video.get_attribute("autoplay") is None
+            check_playback(video)
         if edition.get("activity"):
             page.locator("#activity-range").select_option("all")
             assert int(page.locator("#activity-detail .activity-summary strong").first.inner_text().replace(".",""))==sum(d["commits"] for d in edition["activity"]["days"])
@@ -200,6 +234,30 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.locator("#actividad").screenshot(path=f"qa/{name}-activity.png")
         page.screenshot(path=f"qa/{name}-synthetic.png",full_page=True)
+        # Video fixture is injected only after the existing navigation checks.
+        assert page.locator("#video-studies video").count()==0
+        page.unroute("**/data/content.json")
+        page.route("**/media/video/synthetic-*.webm",lambda route:route.fulfill(body=VIDEO,content_type="video/webm"))
+        page.route("**/media/video/synthetic-captions.vtt",lambda route:route.fulfill(body="WEBVTT\n\n00:00:00.000 --> 00:00:00.900\nPrueba\n",content_type="text/vtt"))
+        page.route("**/data/content.json",lambda route:route.fulfill(json=VIDEO_FIXTURE))
+        page.reload()
+        page.locator("#evidence-video-synthetic-review").wait_for(state="visible")
+        assert page.locator("#video-studies .video-study").count()==2
+        assert page.locator("#video-studies video").count()==3
+        assert page.locator("#evidence-video-synthetic-pair figcaption").all_text_contents()==["Antes","Después"]
+        assert page.locator("#evidence-video-synthetic-review video").get_attribute("preload")=="none"
+        assert page.locator("#video-studies video[autoplay]").count()==0
+        assert page.locator("#evidence-video-synthetic-pair track").get_attribute("srclang")=="es"
+        for video in page.locator("#video-studies video").all():
+            check_playback(video)
+        page.locator("#activity-area").select_option("animations")
+        page.locator('button[data-date="2000-01-02"]').click()
+        assert page.locator('#activity-detail a[href="#evidence-video-synthetic-review"]').count()==1
+        assert page.locator('#activity-detail a[href="#evidence-video-synthetic-pair"]').count()==0
+        page.locator('#activity-detail a[href="#evidence-video-synthetic-review"]').click()
+        assert page.evaluate("window.location.hash")=="#evidence-video-synthetic-review"
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.locator("#videos").screenshot(path=f"qa/{name}-videos.png")
         page.unroute("**/data/content.json")
         page.route("**/data/content.json",lambda route:route.fulfill(json={"schema":1,"status":"draft_review_required","private":"should not render"}))
         page.reload()

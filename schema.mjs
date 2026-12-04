@@ -9,6 +9,14 @@ export const ART_SOURCE_LABELS=Object.freeze({
   unity_review_build:"Capturas de una versión independiente de revisión artística",
   unity_campaign_build:"Capturas de una versión de campaña"
 });
+export const VIDEO_SOURCE_LABELS=Object.freeze({
+  ...ART_SOURCE_LABELS,blender_review:"Grabación de revisión en Blender",
+  animspec_review:"Grabación de revisión de AnimSpec"
+});
+export const CAPTION_LANGUAGES=Object.freeze({es:"Español",eu:"Euskera",en:"English"});
+export const MAX_VIDEO_BYTES=25*1024*1024;
+export const MAX_EDITION_VIDEO_BYTES=150*1024*1024;
+export const MAX_CAPTION_BYTES=256*1024;
 function fail(message){throw new Error(message);}
 function object(value, required, optional=[]){
   if(!value||typeof value!=="object"||Array.isArray(value))fail("Objeto inválido");
@@ -30,6 +38,14 @@ function array(value,max){if(!Array.isArray(value)||value.length>max)fail("Lista
 function before(value,limit){if(day(value)>limit)fail("Fecha posterior al cierre");}
 export function mediaPath(value){
   if(typeof value!=="string"||!/^media\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|avif)$/i.test(value))fail("Ruta de imagen no permitida");
+  return value;
+}
+export function videoPath(value){
+  if(typeof value!=="string"||!/^media\/video\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:mp4|webm)$/.test(value))fail("Ruta de vídeo no permitida");
+  return value;
+}
+export function captionPath(value){
+  if(typeof value!=="string"||!/^media\/video\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.vtt$/.test(value))fail("Ruta de subtítulos no permitida");
   return value;
 }
 export const ACTIVITY_AREAS=Object.freeze({
@@ -85,7 +101,7 @@ export function validate(data){
   if(!data||data.schema!==1)fail("Versión de esquema no admitida");
   if(data.status==="unpublished"){object(data,["schema","status"]);return data;}
   if(data.status!=="approved")fail("El contenido no está aprobado");
-  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies","activity"]);
+  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies","activity","video_studies"]);
   const end=day(data.as_of);
   array(data.metrics,3);const ids=new Set();
   for(const m of data.metrics){
@@ -136,6 +152,31 @@ export function validate(data){
       if(study.before.path===study.after.path)fail("Comparativa con imágenes idénticas");
     }
   }
+  if(Object.hasOwn(data,"video_studies")){
+    array(data.video_studies,30);
+    const videoIds=new Set(),videoPaths=new Set();
+    for(const study of data.video_studies){
+      object(study,["id","date","title","description","source_type","areas","clips"],["location"]);
+      if(typeof study.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(study.id)||videoIds.has(study.id))fail("Identificador de vídeo inválido o repetido");
+      videoIds.add(study.id);before(study.date,end);str(study.title,140);str(study.description,1000);validateAreas(study.areas);
+      if(typeof study.source_type!=="string"||!Object.hasOwn(VIDEO_SOURCE_LABELS,study.source_type))fail("Fuente de vídeo no permitida");
+      if(Object.hasOwn(study,"location")&&!labels.has(study.location))fail("Ubicación de vídeo no publicada");
+      array(study.clips,2);
+      const roles=study.clips.map(c=>c?.role).join(",");
+      if(roles!=="review"&&roles!=="before,after")fail("Se requiere una revisión o una pareja antes/después");
+      for(const clip of study.clips){
+        object(clip,["role","path","poster","description","audio"],["captions"]);
+        videoPath(clip.path);mediaPath(clip.poster);str(clip.description,500);
+        if(videoPaths.has(clip.path))fail("Vídeo repetido");videoPaths.add(clip.path);
+        if(!["silent","non_speech","speech"].includes(clip.audio))fail("Tipo de audio no permitido");
+        if(clip.audio==="speech"&&!Object.hasOwn(clip,"captions"))fail("El vídeo con voz necesita subtítulos");
+        if(Object.hasOwn(clip,"captions")){
+          object(clip.captions,["path","language"]);captionPath(clip.captions.path);
+          if(typeof clip.captions.language!=="string"||!Object.hasOwn(CAPTION_LANGUAGES,clip.captions.language))fail("Idioma de subtítulos no permitido");
+        }
+      }
+    }
+  }
   if(Object.hasOwn(data,"activity"))validateActivity(data.activity,end);
   object(data.coverage,["catalog_incomplete","plan_history_incomplete"]);
   bool(data.coverage.catalog_incomplete);bool(data.coverage.plan_history_incomplete);
@@ -146,5 +187,5 @@ export function validate(data){
 // Call only with validated data; shared by the staging allowlist and tests.
 export function publicMediaPaths(data){
   if(data.status!=="approved")return [];
-  return [...new Set([...data.plans.flatMap(p=>(p.illustrations??[]).map(i=>i.path)),...(data.art_studies??[]).flatMap(s=>[s.before.path,s.after.path])])];
+  return [...new Set([...data.plans.flatMap(p=>(p.illustrations??[]).map(i=>i.path)),...(data.art_studies??[]).flatMap(s=>[s.before.path,s.after.path]),...(data.video_studies??[]).flatMap(s=>s.clips.flatMap(c=>[c.path,c.poster,...(c.captions?[c.captions.path]:[])]))])];
 }
