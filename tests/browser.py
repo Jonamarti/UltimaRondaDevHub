@@ -66,6 +66,13 @@ with sync_playwright() as pw:
             img.evaluate("img => img.decode()")
             assert img.evaluate("img => img.naturalWidth > 0 && img.naturalHeight > 0")
             assert img.locator("..").get_attribute("href")==img.get_attribute("src")
+        if edition.get("activity"):
+            page.locator("#activity-range").select_option("all")
+            assert int(page.locator("#activity-detail .activity-summary strong").first.inner_text().replace(".",""))==sum(d["commits"] for d in edition["activity"]["days"])
+            page.locator("#activity-compare").select_option("previous")
+            assert page.locator(".activity-compare-table tbody tr").count()==8
+            assert "Sin cobertura auditada" in page.locator(".activity-legend").inner_text()
+            page.locator("#activity-compare").select_option("none")
         page.screenshot(path=f"qa/{name}-edition.png",full_page=True)
         if studies:
             page.locator("#arte").screenshot(path=f"qa/{name}-art-studies.png")
@@ -93,6 +100,28 @@ with sync_playwright() as pw:
         assert page.locator("#activity-detail .activity-area").count()==8
         assert "solo coordinación" in page.locator("#activity-detail").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        # Equal-scale comparison with audited and zero-activity days.
+        page.locator("#activity-compare").select_option("2000-01")
+        assert page.locator(".activity-radar polygon.profile").count()==2
+        assert page.locator(".activity-compare-table tbody tr").count()==8
+        assert "2 commits" in page.locator(".activity-legend").inner_text()
+        assert page.locator(".activity-compare-table tbody tr").first.locator("td").last.inner_text()=="0"
+        page.locator('button[data-date="2000-01-02"]').click()
+        page.locator("#activity-compare").select_option("previous")
+        assert page.locator(".activity-radar polygon.profile").count()==1
+        assert page.locator(".comparison-profile").count()==1
+        assert "no tienen porcentaje" in page.locator(".activity-legend").inner_text()
+        assert page.locator(".activity-compare-table tbody tr").first.locator("td").last.inner_text()=="—"
+        page.locator('button[data-date="2000-01-01"]').click()
+        assert "Sin cobertura auditada" in page.locator(".activity-legend").inner_text()
+        assert page.locator(".comparison-profile").count()==0
+        assert "cobertura anterior es parcial" in page.locator(".activity-legend").inner_text()
+        page.get_by_role("button",name="Volver al periodo").click()
+        page.locator("#activity-compare").select_option("2000-01")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.locator("#actividad").screenshot(path=f"qa/{name}-activity-comparison.png")
+        page.locator("#activity-compare").select_option("none")
+        assert page.locator(".activity-compare-table").count()==0
         page.locator("#actividad").screenshot(path=f"qa/{name}-activity.png")
         page.screenshot(path=f"qa/{name}-synthetic.png",full_page=True)
         page.unroute("**/data/content.json")
