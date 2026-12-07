@@ -67,10 +67,10 @@ function taggedIdentity(value,ids){
 }
 const ACTIVITY_INTENTS=["feature_hint","fix_hint","performance_hint","test_hint",
   "documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified"];
-function validateActivity(a,end){
+function validateActivity(a){
   object(a,["scope","timezone","classification","from","through","days"]);
   if(a.scope!=="game_first_parent_commits"||a.timezone!=="Europe/Madrid"||!["path_rules_v1","path_rules_v2"].includes(a.classification))fail("Método de actividad no permitido");
-  day(a.from);before(a.through,end);
+  day(a.from);day(a.through);
   if(a.from>a.through)fail("Periodo de actividad invertido");
   array(a.days,4000);
   const start=Date.parse(a.from+"T00:00:00Z");
@@ -177,7 +177,7 @@ export function validate(data){
       }
     }
   }
-  if(Object.hasOwn(data,"activity"))validateActivity(data.activity,end);
+  if(Object.hasOwn(data,"activity"))validateActivity(data.activity);
   object(data.coverage,["catalog_incomplete","plan_history_incomplete"]);
   bool(data.coverage.catalog_incomplete);bool(data.coverage.plan_history_incomplete);
   array(data.notes,12);for(const n of data.notes)str(n,700);
