@@ -172,3 +172,10 @@ test("reject unapproved, remote, malformed, duplicate or uncaptioned video evide
     d=>d.video_studies[0].clips[0].private_source="private"
   ]){const d=videoFixture();mutate(d);assert.throws(()=>validate(d));}
 });
+
+// Activity is an independently audited stream; editorial series remain exact.
+test("activity may extend beyond the editorial edition without extending metrics",()=>{
+  const d=fixture();d.activity=activityFixture();d.activity.through="2000-01-03";d.activity.days.push(activityDay("2000-01-03",1));
+  assert.equal(validate(d).activity.through,"2000-01-03");assert.equal(d.as_of,"2000-01-02");
+  d.as_of="2000-01-03";assert.throws(()=>validate(d),/Serie no coincide con cierre/);
+});
