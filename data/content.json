@@ -1194,7 +1194,7 @@
     "timezone": "Europe/Madrid",
     "classification": "path_rules_v2",
     "from": "2026-10-18",
-    "through": "2026-12-03",
+    "through": "2026-12-07",
     "days": [
       {
         "date": "2026-10-18",
@@ -2510,6 +2510,118 @@
           "art_hint": 0,
           "maintenance_hint": 0,
           "unspecified": 2
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "commits": 6,
+        "areas": {
+          "models": 0,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 0,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 6
+        },
+        "unclassified_commits": 0,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 0,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 0,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 0,
+          "maintenance_hint": 0,
+          "unspecified": 6
+        }
+      },
+      {
+        "date": "2026-12-05",
+        "commits": 0,
+        "areas": {
+          "models": 0,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 0,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 0
+        },
+        "unclassified_commits": 0,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 0,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 0,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 0,
+          "maintenance_hint": 0,
+          "unspecified": 0
+        }
+      },
+      {
+        "date": "2026-12-06",
+        "commits": 7,
+        "areas": {
+          "models": 1,
+          "environments": 2,
+          "animations": 0,
+          "narrative": 0,
+          "audio": 0,
+          "gameplay": 3,
+          "interface": 0,
+          "technical": 0
+        },
+        "unclassified_commits": 1,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 2,
+        "intents": {
+          "feature_hint": 2,
+          "fix_hint": 4,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 1,
+          "maintenance_hint": 0,
+          "unspecified": 0
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "commits": 1,
+        "areas": {
+          "models": 0,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 0,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 1
+        },
+        "unclassified_commits": 0,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 1,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 0,
+          "performance_hint": 1,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 0,
+          "maintenance_hint": 0,
+          "unspecified": 0
         }
       }
     ]

@@ -84,7 +84,7 @@ function entry(e){
 }
 function show(data){
   if(data.status==="unpublished"){showEmpty();return;}
-  state("Edición publicada · "+dateLabel(data.as_of));
+  state("Edición de contenido · "+dateLabel(data.as_of)+(data.activity?" · Actividad auditada hasta "+dateLabel(data.activity.through)+" (última jornada posiblemente parcial)":""));
   const evidence=collectEvidence(data);
   if(data.activity)renderActivity($("activity-view"),data.activity,evidence);else empty("activity-view","La actividad histórica aparecerá cuando se apruebe una edición con datos auditados.");
   if(data.activity)renderAreas($("areas-view"),data,evidence);else empty("areas-view","Las vistas temáticas estarán disponibles cuando se apruebe un histórico de actividad.");
