@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "approved",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-03",
   "metrics": [
     {
       "id": "external_models",
@@ -878,8 +878,7 @@
   "notes": [
     "Recuentos de identidades documentadas, no de objetos en escena ni modelos definitivos.",
     "La cobertura excluye recursos locales sin registro; los valores pueden cambiar al conciliar nuevas evidencias.",
-    "Las revisiones de plano siguen la fuente de diseño versionada, sin sumar su copia en Unity; no representan edificios terminados.",
-    "Actividad actualizada al 7 de diciembre de 2026; las series de catálogo conservan su corte del 3 de diciembre y las evidencias visuales sus propias fechas. La última jornada puede estar incompleta."
+    "Las revisiones de plano siguen la fuente de diseño versionada, sin sumar su copia en Unity; no representan edificios terminados."
   ],
   "art_studies": [
     {
