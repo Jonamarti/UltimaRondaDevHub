@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import {readFile,stat} from "node:fs/promises";
 import {test} from "node:test";
-import {validate,publicMediaPaths,ART_SOURCE_LABELS,ACTIVITY_AREAS,VIDEO_SOURCE_LABELS,MAX_VIDEO_BYTES,MAX_EDITION_VIDEO_BYTES,MAX_CAPTION_BYTES} from "../schema.mjs";
+import {validate,publicMediaPaths,ART_SOURCE_LABELS,ACTIVITY_AREAS,ANIMSPEC_ACTIVITY_AREAS,VIDEO_SOURCE_LABELS,MAX_VIDEO_BYTES,MAX_EDITION_VIDEO_BYTES,MAX_CAPTION_BYTES} from "../schema.mjs";
 
+import {summarize} from "../activity.mjs";
 import {summarizeArea,monthlyArea} from "../areas.mjs";
 
 import {collectEvidence,filterEvidence} from "../evidence.mjs";
@@ -178,4 +179,38 @@ test("activity may extend beyond the editorial edition without extending metrics
   const d=fixture();d.activity=activityFixture();d.activity.through="2000-01-03";d.activity.days.push(activityDay("2000-01-03",1));
   assert.equal(validate(d).activity.through,"2000-01-03");assert.equal(d.as_of,"2000-01-02");
   d.as_of="2000-01-03";assert.throws(()=>validate(d),/Serie no coincide con cierre/);
+});
+
+const animspecDay=(date,commits=0)=>({date,commits,
+  areas:Object.fromEntries(Object.keys(ANIMSPEC_ACTIVITY_AREAS).map(k=>[k,k==="motion"?commits:0])),
+  unclassified_commits:0,commits_with_unclassified_paths:0});
+const animspecFixture=()=>({scope:"animspec_first_parent_commits",timezone:"Europe/Madrid",classification:"animspec_paths_v1",
+  from:"2000-02-01",through:"2000-02-02",days:[animspecDay("2000-02-01",3),animspecDay("2000-02-02")]});
+test("independent approved calendars retain separate counts, axes and cutoffs",()=>{
+  const d=fixture();d.activity=activityFixture();d.animspec_activity=animspecFixture();
+  d.animspec_activity.days[0].areas.engine=2;
+  validate(d);
+  assert.equal(d.as_of,"2000-01-02");
+  assert.equal(d.activity.through,"2000-01-02");
+  assert.equal(d.animspec_activity.through,"2000-02-02");
+  const game=summarize(d.activity.days),animation=summarize(d.animspec_activity.days,ANIMSPEC_ACTIVITY_AREAS);
+  assert.equal(game.commits,2);assert.equal(animation.commits,3);
+  assert.deepEqual(Object.keys(animation.areas),Object.keys(ANIMSPEC_ACTIVITY_AREAS));
+  assert.equal(animation.areas.motion,3);assert.equal(animation.areas.engine,2);
+  assert.equal(summarize([d.animspec_activity.days[1]],ANIMSPEC_ACTIVITY_AREAS).commits,0);
+  assert.deepEqual(publicMediaPaths(d),[]);
+});
+test("AnimSpec strict contract rejects mixed scopes, drafts, private fields and inconsistent calendars",()=>{
+  for(const mutate of [
+    a=>a.scope="game_first_parent_commits",a=>a.classification="path_rules_v2",a=>a.timezone="UTC",
+    a=>a.status="draft_review_required",a=>a.schema=1,a=>a.sha="private",
+    a=>a.days.pop(),a=>a.days[1].date=a.days[0].date,a=>a.through="2000-02-03",
+    a=>a.days[0].commits=-1,a=>a.days[0].areas.motion=4,a=>a.days[0].areas.models=1,
+    a=>delete a.days[0].areas.motion,a=>a.days[0].unclassified_commits=1,
+    a=>a.days[0].commits_with_unclassified_paths=4,a=>a.days[0].private_path="secret",
+    a=>a.days[0].intents={},a=>a.days[0].coordination_only_commits=0
+  ]){const d=fixture();d.animspec_activity=animspecFixture();mutate(d.animspec_activity);assert.throws(()=>validate(d));}
+  const d=fixture();d.activity=animspecFixture();assert.throws(()=>validate(d));
+  d.activity=activityFixture();d.animspec_activity=activityFixture();assert.throws(()=>validate(d));
+  assert.throws(()=>validate({schema:1,status:"unpublished",animspec_activity:animspecFixture()}));
 });
