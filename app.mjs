@@ -1,5 +1,5 @@
 import {validate,ART_SOURCE_LABELS} from "./schema.mjs";
-import {renderActivity} from "./activity.mjs";
+import {renderActivitySelector} from "./activity.mjs";
 import {renderAreas} from "./areas.mjs";
 import {collectEvidence,evidenceAnchor,renderAreaTags} from "./evidence.mjs";
 import {renderVideos} from "./videos.mjs";
@@ -84,9 +84,9 @@ function entry(e){
 }
 function show(data){
   if(data.status==="unpublished"){showEmpty();return;}
-  state("Edición de contenido · "+dateLabel(data.as_of)+(data.activity?" · Actividad auditada hasta "+dateLabel(data.activity.through)+" (última jornada posiblemente parcial)":""));
+  state("Edición de contenido · "+dateLabel(data.as_of)+(data.activity?" · Actividad auditada hasta "+dateLabel(data.activity.through)+" (última jornada posiblemente parcial)":"")+(data.animspec_activity?" · AnimSpec hasta "+dateLabel(data.animspec_activity.through)+" (última jornada posiblemente parcial)":""));
   const evidence=collectEvidence(data);
-  if(data.activity)renderActivity($("activity-view"),data.activity,evidence);else empty("activity-view","La actividad histórica aparecerá cuando se apruebe una edición con datos auditados.");
+  renderActivitySelector($("activity-view"),data,evidence);
   if(data.activity)renderAreas($("areas-view"),data,evidence);else empty("areas-view","Las vistas temáticas estarán disponibles cuando se apruebe un histórico de actividad.");
   if(data.plans.length)$("plans").replaceChildren(...data.plans.map(plan));else empty("plans","No hay instalaciones publicadas en esta edición.");
   if(data.art_studies?.length)$("art-studies").replaceChildren(...[...data.art_studies].sort((a,b)=>b.date.localeCompare(a.date)).map(artStudy));else empty("art-studies","No hay comparativas artísticas publicadas en esta edición.");
