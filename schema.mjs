@@ -53,6 +53,10 @@ export const ACTIVITY_AREAS=Object.freeze({
   narrative:"Narrativa",audio:"Audio",gameplay:"Jugabilidad",
   interface:"Interfaz",technical:"Calidad técnica"
 });
+export const ANIMSPEC_ACTIVITY_AREAS=Object.freeze({
+  motion:"Poses y movimiento",engine:"Motor",rigs_data:"Rigs y datos",
+  interface:"Interfaz",tools:"Herramientas",quality:"Pruebas y CI",documentation:"Documentación"
+});
 function validateAreas(value){
   array(value,Object.keys(ACTIVITY_AREAS).length);
   if(!value.length||new Set(value).size!==value.length||
@@ -67,9 +71,12 @@ function taggedIdentity(value,ids){
 }
 const ACTIVITY_INTENTS=["feature_hint","fix_hint","performance_hint","test_hint",
   "documentation_hint","refactor_hint","art_hint","maintenance_hint","unspecified"];
-function validateActivity(a){
+function validateActivity(a,animspec=false){
   object(a,["scope","timezone","classification","from","through","days"]);
-  if(a.scope!=="game_first_parent_commits"||a.timezone!=="Europe/Madrid"||!["path_rules_v1","path_rules_v2"].includes(a.classification))fail("Método de actividad no permitido");
+  const areas=animspec?ANIMSPEC_ACTIVITY_AREAS:ACTIVITY_AREAS;
+  const scope=animspec?"animspec_first_parent_commits":"game_first_parent_commits";
+  const methods=animspec?["animspec_paths_v1"]:["path_rules_v1","path_rules_v2"];
+  if(a.scope!==scope||a.timezone!=="Europe/Madrid"||!methods.includes(a.classification))fail("Método de actividad no permitido");
   day(a.from);day(a.through);
   if(a.from>a.through)fail("Periodo de actividad invertido");
   array(a.days,4000);
@@ -77,14 +84,16 @@ function validateActivity(a){
   const duration=(Date.parse(a.through+"T00:00:00Z")-start)/86400000+1;
   if(a.days.length!==duration)fail("Calendario de actividad incompleto");
   for(const [i,d] of a.days.entries()){
-    const fields=["date","commits","areas","unclassified_commits","commits_with_unclassified_paths","intents"];
+    const fields=["date","commits","areas","unclassified_commits","commits_with_unclassified_paths"];
+    if(!animspec)fields.push("intents");
     if(a.classification==="path_rules_v2")fields.push("coordination_only_commits");
     object(d,fields);
     if(d.date!==new Date(start+i*86400000).toISOString().slice(0,10))fail("Día de actividad ausente, repetido o desordenado");
     count(d.commits);
-    object(d.areas,Object.keys(ACTIVITY_AREAS));object(d.intents,ACTIVITY_INTENTS);
+    object(d.areas,Object.keys(areas));
+    if(!animspec)object(d.intents,ACTIVITY_INTENTS);
     count(d.unclassified_commits);count(d.commits_with_unclassified_paths);
-    for(const n of [...Object.values(d.areas),...Object.values(d.intents),d.unclassified_commits,d.commits_with_unclassified_paths]){
+    for(const n of [...Object.values(d.areas),...(animspec?[]:Object.values(d.intents)),d.unclassified_commits,d.commits_with_unclassified_paths]){
       count(n);if(n>d.commits)fail("Recuento de actividad incoherente");
     }
     if(a.classification==="path_rules_v2"){
@@ -93,7 +102,7 @@ function validateActivity(a){
     }
     const classified=d.commits-d.unclassified_commits;
     if(Math.max(...Object.values(d.areas))>classified||Object.values(d.areas).reduce((a,b)=>a+b,0)<classified)fail("Cobertura de clasificación incoherente");
-    if(Object.values(d.intents).reduce((a,b)=>a+b,0)!==d.commits)fail("Intenciones incoherentes");
+    if(!animspec&&Object.values(d.intents).reduce((a,b)=>a+b,0)!==d.commits)fail("Intenciones incoherentes");
   }
 }
 
@@ -101,7 +110,7 @@ export function validate(data){
   if(!data||data.schema!==1)fail("Versión de esquema no admitida");
   if(data.status==="unpublished"){object(data,["schema","status"]);return data;}
   if(data.status!=="approved")fail("El contenido no está aprobado");
-  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies","activity","video_studies"]);
+  object(data,["schema","status","as_of","metrics","timeline","plans","coverage","notes"],["art_studies","activity","video_studies","animspec_activity"]);
   const end=day(data.as_of);
   array(data.metrics,3);const ids=new Set();
   for(const m of data.metrics){
@@ -178,6 +187,7 @@ export function validate(data){
     }
   }
   if(Object.hasOwn(data,"activity"))validateActivity(data.activity);
+  if(Object.hasOwn(data,"animspec_activity"))validateActivity(data.animspec_activity,true);
   object(data.coverage,["catalog_incomplete","plan_history_incomplete"]);
   bool(data.coverage.catalog_incomplete);bool(data.coverage.plan_history_incomplete);
   array(data.notes,12);for(const n of data.notes)str(n,700);

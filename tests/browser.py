@@ -44,6 +44,14 @@ def activity_day(day,count):
             "intents":{k:count if k=="unspecified" else 0 for k in INTENT_KEYS}}
 FIXTURE["activity"]={"scope":"game_first_parent_commits","timezone":"Europe/Madrid","classification":"path_rules_v2",
                      "from":"2000-01-01","through":"2000-01-02","days":[activity_day("2000-01-01",2),activity_day("2000-01-02",0)]}
+# Separate synthetic calendar, never written to dist or used as production data.
+ANIM_KEYS=("motion","engine","rigs_data","interface","tools","quality","documentation")
+def anim_day(day,count):
+    return {"date":day,"commits":count,"areas":{k:count if k in ("motion","engine") else 0 for k in ANIM_KEYS},
+            "unclassified_commits":0,"commits_with_unclassified_paths":0}
+ANIM_FIXTURE=copy.deepcopy(FIXTURE)
+ANIM_FIXTURE["animspec_activity"]={"scope":"animspec_first_parent_commits","timezone":"Europe/Madrid","classification":"animspec_paths_v1",
+    "from":"2000-02-01","through":"2000-02-02","days":[anim_day("2000-02-01",3),anim_day("2000-02-02",0)]}
 # A genuine, tiny synthetic WebM. It is not a game asset and never enters dist.
 with tempfile.TemporaryDirectory() as temp:
     synthetic=Path(temp)/"synthetic.webm"
@@ -161,6 +169,12 @@ with sync_playwright() as pw:
         assert page.locator("#metrics .history-table tbody tr").count()==2
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert page.locator("#activity-detail .activity-summary strong").first.inner_text()=="2"
+        page.locator("#activity-source").select_option("animspec")
+        assert "Sin actividad auditada aprobada" in page.locator("#activity-source-status").inner_text()
+        assert page.locator("#activity-detail").count()==0
+        assert page.locator("#activity-source-panel .activity-radar").count()==0
+        page.locator("#activity-source").select_option("game")
+        assert page.locator("#activity-detail .activity-summary strong").first.inner_text()=="2"
         page.locator('button[data-date="2000-01-02"]').click()
         assert page.locator("#activity-detail .activity-summary strong").first.inner_text()=="0"
         assert page.locator('button[data-date="2000-01-02"]').get_attribute("aria-pressed")=="true"
@@ -258,6 +272,36 @@ with sync_playwright() as pw:
         assert page.evaluate("window.location.hash")=="#evidence-video-synthetic-review"
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.locator("#videos").screenshot(path=f"qa/{name}-videos.png")
+        page.unroute("**/data/content.json")
+        page.route("**/data/content.json",lambda route:route.fulfill(json=ANIM_FIXTURE))
+        page.reload()
+        page.locator("#activity-source").wait_for(state="visible")
+        assert page.locator("#activity-detail .activity-summary strong").first.inner_text()=="2"
+        page.locator("#activity-source").select_option("animspec")
+        assert "AnimSpec" in page.locator("#activity-source-status").inner_text()
+        assert page.locator("#activity-month").input_value()=="2000-02"
+        assert page.locator("#activity-detail .activity-summary strong").first.inner_text()=="3"
+        assert page.locator("#activity-detail .activity-area").count()==7
+        assert page.locator(".activity-radar text").count()==7
+        assert page.locator("#activity-area option").count()==8
+        assert page.locator("#activity-detail .evidence-link-row").count()==0
+        assert page.locator("#areas-view .area-link").count()==8
+        assert page.locator('button[data-date="2000-02-02"] strong').inner_text()=="0"
+        page.locator('button[data-date="2000-02-02"]').click()
+        assert page.locator("#activity-detail .activity-summary strong").first.inner_text()=="0"
+        page.locator("#activity-compare").select_option("previous")
+        assert page.locator(".activity-compare-table tbody tr").count()==7
+        assert page.locator(".comparison-profile").count()==1
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.get_by_role("button",name="Volver al periodo").click()
+        page.locator("#activity-compare").select_option("none")
+        page.locator("#actividad").screenshot(path=f"qa/{name}-animspec-activity.png")
+        page.locator("#activity-source").select_option("game")
+        assert page.locator("#activity-month").input_value()=="2000-01"
+        assert page.locator("#activity-detail .activity-summary strong").first.inner_text()=="2"
+        assert page.locator("#activity-detail .activity-area").count()==8
+        assert page.locator("#activity-detail .evidence-link-row").count()>0
+        assert page.locator("#activity-range").count()==1
         page.unroute("**/data/content.json")
         page.route("**/data/content.json",lambda route:route.fulfill(json={"schema":1,"status":"draft_review_required","private":"should not render"}))
         page.reload()
