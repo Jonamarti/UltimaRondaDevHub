@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "approved",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-15",
   "metrics": [
     {
       "id": "external_models",
@@ -240,6 +240,66 @@
         },
         {
           "date": "2026-12-03",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-05",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-06",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-07",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-08",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-09",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-10",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-11",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-12",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-13",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-14",
+          "value": 78,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-15",
           "value": 78,
           "incomplete": false
         }
@@ -484,6 +544,66 @@
           "date": "2026-12-03",
           "value": 38,
           "incomplete": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-05",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-06",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-07",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-08",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-09",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-10",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-11",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-12",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-13",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-14",
+          "value": 38,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-15",
+          "value": 38,
+          "incomplete": false
         }
       ]
     },
@@ -726,6 +846,66 @@
           "date": "2026-12-03",
           "value": 12,
           "incomplete": false
+        },
+        {
+          "date": "2026-12-04",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-05",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-06",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-07",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-08",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-09",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-10",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-11",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-12",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-13",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-14",
+          "value": 12,
+          "incomplete": false
+        },
+        {
+          "date": "2026-12-15",
+          "value": 12,
+          "incomplete": false
         }
       ]
     }
@@ -828,6 +1008,52 @@
       "description": "Cuatro comparativas documentan una propuesta de luz horneada: corrección de uniones entre muros y falsos techos y comprobación del reparto de luz en la galería y el pasillo de servicio. La propuesta continúa en revisión y no está integrada en el juego.",
       "areas": [
         "environments"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "id": "sincronizacion-compilacion-20261209",
+      "title": "Herramientas de compilación",
+      "description": "Se optimizó la sincronización de archivos del proyecto para evitar lecturas innecesarias. Las pruebas automatizadas pasaron; queda pendiente medir el impacto en una compilación completa.",
+      "areas": [
+        "technical"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "id": "modelado-vestuario-20261210",
+      "title": "Revisión del modelado y el vestuario",
+      "description": "Se revisaron las proporciones de un personaje, el ajuste de prendas y los niveles de detalle de recursos para la galería de pruebas. La revisión de la galería en Unity sigue pendiente.",
+      "areas": [
+        "models"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "id": "archivo-fuentes-20261212",
+      "title": "Archivo de modelos fuente",
+      "description": "Se incorporaron nueve archivos de geometría fuente al archivo de producción. Su conservación no implica que estén integrados en el juego ni que sean modelos definitivos.",
+      "areas": [
+        "models"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "id": "pruebas-movilidad-20261212",
+      "title": "Pruebas de movilidad en AnimSpec",
+      "description": "Se prepararon tres propuestas de paso y franqueo de obstáculos con pruebas de contactos, límites articulares y reimportación de animaciones. Quedan pendientes la revisión artística y las pruebas en Unity.",
+      "areas": [
+        "animations"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "id": "vestuario-movimiento-20261213",
+      "title": "Vestuario en movimiento",
+      "description": "Se realizaron comparativas experimentales de deformación y reparto de pesos de dos uniformes en movimiento. Los modelos publicados permanecen intactos.",
+      "areas": [
+        "models",
+        "animations"
       ]
     }
   ],
