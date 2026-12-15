@@ -1194,7 +1194,7 @@
     "timezone": "Europe/Madrid",
     "classification": "path_rules_v2",
     "from": "2026-10-18",
-    "through": "2026-12-10",
+    "through": "2026-12-15",
     "days": [
       {
         "date": "2026-10-18",
@@ -2706,6 +2706,146 @@
           "art_hint": 1,
           "maintenance_hint": 1,
           "unspecified": 1
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "commits": 0,
+        "areas": {
+          "models": 0,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 0,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 0
+        },
+        "unclassified_commits": 0,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 0,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 0,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 0,
+          "maintenance_hint": 0,
+          "unspecified": 0
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "commits": 1,
+        "areas": {
+          "models": 1,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 0,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 0
+        },
+        "unclassified_commits": 0,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 0,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 0,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 1,
+          "maintenance_hint": 0,
+          "unspecified": 0
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "commits": 0,
+        "areas": {
+          "models": 0,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 0,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 0
+        },
+        "unclassified_commits": 0,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 0,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 0,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 0,
+          "maintenance_hint": 0,
+          "unspecified": 0
+        }
+      },
+      {
+        "date": "2026-12-14",
+        "commits": 0,
+        "areas": {
+          "models": 0,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 0,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 0
+        },
+        "unclassified_commits": 0,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 0,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 0,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 0,
+          "maintenance_hint": 0,
+          "unspecified": 0
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "commits": 5,
+        "areas": {
+          "models": 0,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 1,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 4
+        },
+        "unclassified_commits": 1,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 5,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 0,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 0,
+          "maintenance_hint": 0,
+          "unspecified": 5
         }
       }
     ]
