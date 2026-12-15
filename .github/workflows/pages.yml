@@ -22,6 +22,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # Bind successful validation to the actual PR merge commit. The REST
+      # pull_requests array on a workflow run may be empty even on a PR run.
+      - name: 'PR snapshot ${{ github.event.pull_request.number }} base=${{ github.event.pull_request.base.sha }} head=${{ github.event.pull_request.head.sha }} merge=${{ github.sha }}'
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MERGE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ && "$MERGE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_REF" = "refs/pull/$PR_NUMBER/merge"
+          test "$(git rev-parse HEAD)" = "$MERGE_SHA"
+          parents=$(git cat-file commit HEAD | awk 'BEGIN{header=1} header && NF==0{header=0} header && $1=="parent"{print $2}')
+          test "$parents" = "$(printf '%s\n%s' "$BASE_SHA" "$HEAD_SHA")"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
