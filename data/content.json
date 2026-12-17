@@ -1420,7 +1420,7 @@
     "timezone": "Europe/Madrid",
     "classification": "path_rules_v2",
     "from": "2026-10-18",
-    "through": "2026-12-15",
+    "through": "2026-12-16",
     "days": [
       {
         "date": "2026-10-18",
@@ -3048,20 +3048,48 @@
       },
       {
         "date": "2026-12-15",
-        "commits": 5,
+        "commits": 10,
         "areas": {
           "models": 0,
           "environments": 0,
           "animations": 0,
-          "narrative": 1,
+          "narrative": 4,
           "audio": 0,
           "gameplay": 0,
           "interface": 0,
-          "technical": 4
+          "technical": 9
         },
         "unclassified_commits": 1,
         "coordination_only_commits": 0,
-        "commits_with_unclassified_paths": 5,
+        "commits_with_unclassified_paths": 9,
+        "intents": {
+          "feature_hint": 0,
+          "fix_hint": 1,
+          "performance_hint": 0,
+          "test_hint": 0,
+          "documentation_hint": 0,
+          "refactor_hint": 0,
+          "art_hint": 0,
+          "maintenance_hint": 0,
+          "unspecified": 9
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "commits": 3,
+        "areas": {
+          "models": 0,
+          "environments": 0,
+          "animations": 0,
+          "narrative": 3,
+          "audio": 0,
+          "gameplay": 0,
+          "interface": 0,
+          "technical": 1
+        },
+        "unclassified_commits": 0,
+        "coordination_only_commits": 0,
+        "commits_with_unclassified_paths": 3,
         "intents": {
           "feature_hint": 0,
           "fix_hint": 0,
@@ -3071,7 +3099,7 @@
           "refactor_hint": 0,
           "art_hint": 0,
           "maintenance_hint": 0,
-          "unspecified": 5
+          "unspecified": 3
         }
       }
     ]
